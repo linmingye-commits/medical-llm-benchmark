@@ -1,0 +1,20 @@
+Review the numbered clinical text below.
+
+Assess each numbered text segment in the context of the entire clinical case.
+
+Assign each segment an integer score from 0 to 100 representing how strongly you suspect that it contains a medical error.
+
+0 means no suspicion of a medical error.
+100 means extremely strong suspicion of a medical error.
+
+The clinical text may contain one medical error or no medical error. Do not assume that an error must exist.
+
+Assess each segment on its own merits. Scores do not need to sum to 100, and all segments may receive a score of 0.
+
+There are exactly {N} numbered text segments, with IDs from {FIRST_ID} to {LAST_ID}, inclusive.
+
+Return a JSON object mapping every segment ID to its suspicion score. Include every segment ID exactly once, including segments with a score of 0.
+
+Return only the JSON object. Do not include explanations or omit any segment.
+
+[NUMBERED CLINICAL TEXT]

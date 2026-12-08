@@ -1,0 +1,2 @@
+# Core evaluation/replay uses Python 3.10+ standard library only.
+# Optional GPU requirements are in requirements-gpu.txt.

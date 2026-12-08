@@ -1,0 +1,132 @@
+{
+  "7b": {
+    "total_cases": 256,
+    "valid_pairs": 256,
+    "classification_counts": {
+      "target_not_unique_highest": 212,
+      "unique_target_not_separable_from_corrected_max": 21,
+      "oracle_feasible": 23
+    },
+    "unique_oracle": {
+      "numerator": 23,
+      "denominator_full": 256,
+      "denominator_valid": 256,
+      "bootstrap_full": {
+        "n": 256,
+        "estimate": 0.08984375,
+        "ci95": [
+          0.05859375,
+          0.12890625
+        ]
+      }
+    },
+    "expected_oracle": {
+      "numerator": 23.166666666666668,
+      "denominator_full": 256,
+      "bootstrap_full": {
+        "n": 256,
+        "estimate": 0.09049479166666667,
+        "ci95": [
+          0.05533854166666667,
+          0.12636718749999964
+        ]
+      }
+    },
+    "best_global_unique": {
+      "threshold": 1,
+      "numerator": 19.0,
+      "denominator": 256,
+      "rate": 0.07421875,
+      "exploratory_bootstrap_best_rate_ci95": [
+        0.04296875,
+        0.109375
+      ]
+    },
+    "best_global_expected": {
+      "threshold": 1,
+      "numerator": 19.0,
+      "denominator": 256,
+      "rate": 0.07421875,
+      "exploratory_bootstrap_best_rate_ci95": [
+        0.04361979166666667,
+        0.109375
+      ]
+    },
+    "unique_oracle_minus_global_rate": 0.015625,
+    "expected_oracle_minus_global_rate": 0.01627604166666667,
+    "feasible_width": {
+      "n": 23,
+      "mean": 75.1304347826087,
+      "median": 95.0,
+      "sd": 37.56122801243819,
+      "q1": 80.0,
+      "q3": 100.0
+    },
+    "interpretation": "Case-specific oracle uses retrospective thresholds, not deployable accuracy. Invalid pairs are unknown, retained as failures in full-denominator rates."
+  },
+  "32b": {
+    "total_cases": 256,
+    "valid_pairs": 256,
+    "classification_counts": {
+      "oracle_feasible": 60,
+      "unique_target_not_separable_from_corrected_max": 52,
+      "target_not_unique_highest": 144
+    },
+    "unique_oracle": {
+      "numerator": 60,
+      "denominator_full": 256,
+      "denominator_valid": 256,
+      "bootstrap_full": {
+        "n": 256,
+        "estimate": 0.234375,
+        "ci95": [
+          0.18359375,
+          0.28525390624999947
+        ]
+      }
+    },
+    "expected_oracle": {
+      "numerator": 60.0,
+      "denominator_full": 256,
+      "bootstrap_full": {
+        "n": 256,
+        "estimate": 0.234375,
+        "ci95": [
+          0.18359375,
+          0.2890625
+        ]
+      }
+    },
+    "best_global_unique": {
+      "threshold": 31,
+      "numerator": 44.0,
+      "denominator": 256,
+      "rate": 0.171875,
+      "exploratory_bootstrap_best_rate_ci95": [
+        0.13671875,
+        0.22265625
+      ]
+    },
+    "best_global_expected": {
+      "threshold": 31,
+      "numerator": 44.0,
+      "denominator": 256,
+      "rate": 0.171875,
+      "exploratory_bootstrap_best_rate_ci95": [
+        0.13671875,
+        0.22265625
+      ]
+    },
+    "unique_oracle_minus_global_rate": 0.0625,
+    "expected_oracle_minus_global_rate": 0.0625,
+    "feasible_width": {
+      "n": 60,
+      "mean": 70.25,
+      "median": 80.0,
+      "sd": 28.971420751129607,
+      "q1": 50.0,
+      "q3": 100.0
+    },
+    "interpretation": "Case-specific oracle uses retrospective thresholds, not deployable accuracy. Invalid pairs are unknown, retained as failures in full-denominator rates."
+  }
+}

@@ -1,0 +1,179 @@
+# Counterfactual Evaluation of Medical Error Detection
+
+Public course research repository. **No project code LICENSE has been selected
+or granted. No claim of first proposing paired evaluation is made.**
+See [license status](LICENSE_STATUS.md) before reusing project code.
+
+## Research question
+
+Does an LLM discriminate medical correctness, or does a high localization score
+partly reflect selection of plausible error locations? We evaluate whether a
+model updates its judgment when the author-annotated medical error is repaired.
+The evidence describes outputs, not a proven internal shortcut-learning mechanism.
+
+## Evaluation framework
+
+1. **Counterfactual paired detection (A):** independently locate the error in the
+   erroneous note and return `NONE` for its author-reference repair. Report
+   localization, corrected release, both-correct rate and conditional target
+   persistence. Invalid responses remain failures in full denominators.
+2. **Suspicion score evaluation (B1-fix):** score every segment in full context on
+   an integer 0–100 scale. A repair should change target suspicion appropriately.
+   These are self-reported scores, not calibrated probabilities or the original
+   A-task internal confidence. The formal protocol uses a fixed one-based JSON
+   object grammar; syntax constraints can affect content scores.
+3. **Normalized suspicion:** `p_i = s_i / sum(s)`. Retain absolute scores as well
+   as relative shares. Normalize only nonzero vectors. An all-zero vector has
+   **undefined** normalized weights, never an imputed uniform distribution.
+   Compare target shares only when both versions are nonzero and separately
+   report all four zero/nonzero transitions for every case.
+
+B2 canonical answer-sequence likelihoods, C1 function/position baselines and the
+case-specific threshold Oracle are **auxiliary**. Internal probabilities are not
+required for the core black-box metrics. B1-fix's particular local constrained
+decoder must not be assumed equivalent to every API's structured output mode.
+
+## Dataset
+
+We use [MEDEC-MS](https://github.com/abachaa/MEDEC), pinned to commit
+`e9173f861b39706946b6a127394992c00535b1e3`, not MEDEC-UW. Of 574 validation
+records, 319 contain an annotated error. Structural reconstruction retained 256:
+37 records failed on internal blank lines, 19 on text rejoining, and 7 on
+unnumbered/malformed lines. Exclusion does not establish a clinical annotation
+error. The 255 originally clean validation records are not the paired negatives.
+
+Each of the 256 erroneous records is paired with its author-provided repair by
+replacing the annotated sentence. Conservative blood-pressure unit merging
+affected 108 cases and 139 boundaries; full input hashes and the fixed case IDs
+are retained. B1-fix maps A's zero-based indices to one-based display IDs.
+The author-reference repair is **not an independently clinically certified gold
+standard from our team**. This is a selected exam-derived validation subset, not
+a representative hospital population. No test-set evaluation is claimed.
+
+Five author categories are retained: Diagnosis (69), Management (131), Treatment
+(18), Pharmacotherapy (26), Causal Organism (12). These labels are not C1's
+separately derived discourse-function labels.
+
+MEDEC-MS is covered by the upstream CC BY 4.0 statement; see
+[data access and attribution](data/README.md) and [data notice](DATA_NOTICE.md).
+This repository ships no clinical narratives, author correction text,
+raw free-form model answers, UW data, hospital data, model weights or private
+machine configuration. Publication of the reviewed numeric-only case records
+and case IDs was explicitly approved by the project owner on 2026-12-08.
+
+## Main results
+
+| Metric | Qwen2.5-7B-Instruct | Qwen2.5-32B-Instruct |
+|---|---:|---:|
+| Error localization — strict | 39.45% (101/256) | 47.66% (122/256) |
+| Error localization — first-line | 39.45% (101/256) | 62.11% (159/256) |
+| Corrected release | 35.94% (92/256) | 12.89% (33/256) |
+| Paired accuracy — first-line | 6.64% (17/256) | 7.03% (18/256) |
+| Target persistence — first-line | 63.37% (64/101) | 66.04% (105/159) |
+| Raw suspicion paired win rate | 52.1% | 59.2% |
+| Normalized suspicion paired win rate | 51.5% (n=130) | 57.9% (n=152) |
+| Normalization coverage | 50.8% (130/256) | 59.4% (152/256) |
+
+**First-line scoring is a post-hoc sensitivity endpoint.** It does not replace
+the strict result. A32 had 103 strict invalid outputs versus one first-line
+invalid output. Scores and relative weights answer different questions.
+Normalization subsets differ across models; their conditional means are not a
+strict common-case model comparison.
+
+The reported C1 function/position model reached 239/256 (93.4%) in internal
+case-grouped five-fold CV. It predicts positions when an error is known to exist,
+has no `NONE` mechanism, lacks external validation and still needs human function
+review. Its per-case predictions/features are unavailable locally. This is not
+full error-detection accuracy and does not prove that LLMs use these shortcuts.
+C2 has 25 review candidates and **no completed formal benchmark inference**.
+
+## Numeric examples
+
+Full clinical text is intentionally fetched independently from the official
+dataset; see [examples](docs/examples.md). No narrative is embedded here.
+
+| Case / model | Target raw score: error → repair | Target share: error → repair | Interpretation |
+|---|---:|---:|---|
+| ms-val-40 / 32B | 100 → 85 | 1 → 1 | Absolute suspicion drops; relative share does not. |
+| ms-val-26 / 32B | 100 → 0 | 1 → undefined | Repair becomes all-zero, not a zero normalized probability. |
+| ms-val-425 / 32B | 100 → 0 | 1 → 0 | Target share drops while another segment retains nonzero suspicion. |
+
+## Reproducibility
+
+Python 3.10+ is required. Core statistics and tests use the standard library.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/reproduce.py --output local/recomputed.json
+python scripts/plot_summary.py --output local/figures
+```
+
+### A. Recompute without new inference
+
+`results/records/` contains reviewed numeric-only A predictions and complete
+B1-fix vectors. The preceding replay verifies point estimates exactly against
+`results/summaries/point_estimates.json`. The original reported confidence
+intervals are retained separately with their actual seeds. No GPU/model is
+loaded by these commands. See [reproduction details](docs/reproduction.md).
+
+### B. Reconstruct official inputs and run models separately
+
+```bash
+python scripts/download_data.py --output local/upstream/MEDEC
+python scripts/prepare_data.py --official-repo local/upstream/MEDEC --output local/data_a7
+python scripts/prepare_b1.py --a7-dir local/data_a7 --output local/data_b1
+```
+
+These commands fetch only public MS train/validation data into ignored local
+storage and verify the frozen source/input hashes. Official data is not committed.
+For GPU execution use Python 3.10 and the historical versions in
+`requirements-gpu.txt`, obtain the specified Instruct model revisions independently,
+and submit through Slurm. For example, after replacing the model-path argument:
+
+```bash
+srun --gres=gpu:1 python scripts/run_inference.py --experiment a --model 7b --data-dir local/data_a7 --model-path /path/to/Qwen2.5-7B-Instruct --run-dir local/a7_new --execute
+srun --gres=gpu:1 python scripts/run_inference.py --experiment b1_fix --model 32b --data-dir local/data_b1 --model-path /path/to/Qwen2.5-32B-Instruct --run-dir local/b1_32b_new --execute
+```
+
+Use `--help` for all arguments. Omitting `--execute` only materializes a fresh
+private run. A32 requires a verified local weight-integrity receipt and an
+80GB-class GPU under its archived runner. B1-fix runs training smoke before
+formal inference. Run directories must not exist, preventing overwrite.
+GPU loading/execution of release wrappers is **not newly tested in this CPU-only
+preparation**. Resource requests, model availability and recorded CUDA versions
+remain environment requirements; no universal one-command GPU guarantee is made.
+
+B2 and C1 cannot currently be replayed from their reported aggregate percentages.
+No invented implementation or synthetic per-case reconstruction is provided.
+
+## Layout and provenance
+
+See [source mapping](provenance/source_map.json) and
+[adaptation notes](docs/adaptations.md). See the concrete
+[verification scope and outstanding items](docs/publication_status.md).
+`evaluation/legacy/` preserves executed
+source snapshots; it is not a collection of equally endorsed protocols. Initial
+50-case A0, failed B1 array/pilot outputs and abandoned code remain outside this
+release. The formal B1 protocol is **B1e_constrained**, not the failed array run.
+
+## Limitations and citation
+
+See [limitations](docs/limitations.md) and the
+[Chinese research report](docs/research_report.md). Main limitations include
+selection/exam-source bias, author-reference uncertainty, public-data exposure,
+high score discreteness, zero-conditioned normalization, output-protocol effects,
+post-hoc analysis, two models from one family, and unvalidated C1 generalization.
+
+References:
+
+1. Ben Abacha et al. 2025. [MEDEC](https://aclanthology.org/2025.findings-acl.1159/), Findings of ACL.
+2. Zhang and Beheshti. 2026. [Toward Better Assessment of LLMs' Performance in Clinical Error Detection](https://proceedings.mlr.press/v340/zhang26a.html), MLHC/PMLR 340.
+
+Paired clinical evaluation and Both-Correct Rate have prior work; we do not claim
+these existing metrics as original inventions. See `CITATION.cff` for repository
+citation metadata. No paper author list or author order has been established;
+the collective software metadata does not establish either. The repository is
+published without a project code LICENSE, while MEDEC attribution remains intact.

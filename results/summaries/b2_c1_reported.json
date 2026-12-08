@@ -1,0 +1,37 @@
+{
+  "source": "report(3).md",
+  "verification": "Aggregate report only; raw B2 candidates and C1 OOF predictions unavailable",
+  "B2": {
+    "7b": {
+      "localization": 98,
+      "release": 99,
+      "paired": 16,
+      "n": 256,
+      "win": 0.582,
+      "auc": 0.532
+    },
+    "32b": {
+      "localization": 153,
+      "release": 45,
+      "paired": 22,
+      "n": 256,
+      "win": 0.672,
+      "auc": 0.593
+    }
+  },
+  "C1": {
+    "random_expected": 29.819,
+    "last_sentence": 152,
+    "keyword_expected": 166.219,
+    "function_position_oof": 239,
+    "n": 256,
+    "cv_folds": 5,
+    "has_NONE": false,
+    "human_review_complete": false,
+    "external_validation": false
+  },
+  "C2": {
+    "candidates": 25,
+    "formal_inference": false
+  }
+}

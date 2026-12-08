@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "protocol": "B1e_constrained",
+  "definition": {
+    "first_id": 1,
+    "format": "object",
+    "decoding": "greedy with fixed JSON object grammar",
+    "score_range": [
+      0,
+      100
+    ],
+    "key_order": "ascending IDs",
+    "prompt_identical_to": "B1d"
+  },
+  "tasks_sha256": "bdd2543b4d7d42298be876f48351a84f68df9b668c9bfd0452d78b8f14b6466d",
+  "gold_sha256": "3940570d732d91210a1880a72f45a1321f2b808d0a5dd02c92960d83f5f0e07c",
+  "selection_sha256": "a02ee5b476bf4e3e569a6500766c1fabf03ab6ad26e9906054aacbff9bb7aa4e",
+  "constrained_acceptance_sha256": "5ac7bd0870359990d1cc5997a4c1043510b8d8822f61434006a7077e46abdb2c",
+  "grammar_sha256": "b46670b461f9e30e64448ee609c07fd644b2bdf4ef05fbd0c5ee02b3ef08b358",
+  "token_budget": {
+    "intercept": 256,
+    "per_segment": 32
+  },
+  "frozen_unix": 1796619558.3611479,
+  "reason": "All free protocols failed predeclared joint completeness target; constrained protocol tested separately, chosen for complete identifiable output, never medical scores.",
+  "pilot_outputs_not_reused_as_formal": true
+}

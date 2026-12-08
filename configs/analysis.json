@@ -1,0 +1,11 @@
+{
+  "raw_bootstrap_resamples": 2000,
+  "raw_seed": 20261128,
+  "normalized_bootstrap_resamples": 10000,
+  "normalized_seed": 20261128,
+  "zero": "undefined relative weights; separate transitions",
+  "ties": "midrank and exact fractional normalized comparison",
+  "first_line": "post-hoc sensitivity endpoint",
+  "a_scoring_bootstrap_resamples": 2000,
+  "a_scoring_bootstrap_seed": 20261206
+}

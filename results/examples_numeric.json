@@ -1,0 +1,146 @@
+[
+  {
+    "model": "7b",
+    "case_id": "ms-val-26",
+    "target": 8,
+    "error_scores": [
+      95,
+      95,
+      95,
+      0,
+      0,
+      0,
+      95,
+      95,
+      0
+    ],
+    "corrected_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80
+    ],
+    "A_persistent": false
+  },
+  {
+    "model": "7b",
+    "case_id": "ms-val-40",
+    "target": 4,
+    "error_scores": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "corrected_scores": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "A_persistent": true
+  },
+  {
+    "model": "7b",
+    "case_id": "ms-val-425",
+    "target": 6,
+    "error_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      70
+    ],
+    "corrected_scores": [
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20
+    ],
+    "A_persistent": false
+  },
+  {
+    "model": "32b",
+    "case_id": "ms-val-26",
+    "target": 8,
+    "error_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    "corrected_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "A_persistent": true
+  },
+  {
+    "model": "32b",
+    "case_id": "ms-val-40",
+    "target": 4,
+    "error_scores": [
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    "corrected_scores": [
+      0,
+      0,
+      0,
+      0,
+      85
+    ],
+    "A_persistent": true
+  },
+  {
+    "model": "32b",
+    "case_id": "ms-val-425",
+    "target": 6,
+    "error_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    "corrected_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0
+    ],
+    "A_persistent": false
+  }
+]

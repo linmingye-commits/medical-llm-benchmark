@@ -1,0 +1,547 @@
+[
+  {
+    "path": ".gitignore",
+    "source": "Release preparation",
+    "change": "New configuration or publication whitelist",
+    "sha256": "393297719e462b174e2fd4dd43fa44edf5f4a09fb158e279922a5bc81034cf3d"
+  },
+  {
+    "path": "CITATION.cff",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "4bfc8d6a9f0d505248df4dda096a5c619767c822aa6a387812b599e8d189a31d"
+  },
+  {
+    "path": "DATA_NOTICE.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "1cc00a0a8a8081aea02535f3839045a64de3a0c35312aabfcfca1db0ebd598cb"
+  },
+  {
+    "path": "LICENSE_STATUS.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "e3d70fededbe1ed0dd819a71600ad36718531fe119936325bea1561041f203cd"
+  },
+  {
+    "path": "README.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "5df4213a760cf990bab33176b19719c4c751abbf92cb42488fb1461132ed383b"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "dd3c33c1fa5e5aaf682f1bf5d6a6163433a44de7381dcc40a1801c7d03c135dd"
+  },
+  {
+    "path": "configs/a_32b.json",
+    "source": "32b Experiment A run_config.json",
+    "change": "Private model path removed",
+    "sha256": "920837e0a0ee78c6774ae9d7014ddd89da34c91f7389a5355eecaef1b8938492"
+  },
+  {
+    "path": "configs/a_7b.json",
+    "source": "7b Experiment A run_config.json",
+    "change": "Private model path removed",
+    "sha256": "e56e0be89c271fd3f178f6a01862b90469860d2f594636f5d3d73c24ab8c449a"
+  },
+  {
+    "path": "configs/analysis.json",
+    "source": "Release adapter/documentation",
+    "change": "New",
+    "sha256": "793b860150c88eda73c6560227f160319a08bc8519d3982dc6d77eaf47be34ff"
+  },
+  {
+    "path": "configs/b1_fix_32b.json",
+    "source": "B1-fix/config_32b_constrained.json",
+    "change": "Private model path removed",
+    "sha256": "d8e3df0bb8d440775c67c1425c4161a84ac16c080187dccfeb98732af414e582"
+  },
+  {
+    "path": "configs/b1_fix_7b.json",
+    "source": "B1-fix/config_7b_constrained.json",
+    "change": "Private model path removed",
+    "sha256": "04f84073666886254c67ce3ff3b1f19fa874c07558e7d33a0b0eab7fdee862ed"
+  },
+  {
+    "path": "configs/historical_b1_analysis_plan.json",
+    "source": "B1-fix/analysis_plan.json",
+    "change": "Verbatim",
+    "sha256": "5ff108734c9e40628b5daa2492b58c978bb6d0fe890ca822183e36826f066660",
+    "source_sha256": "5ff108734c9e40628b5daa2492b58c978bb6d0fe890ca822183e36826f066660"
+  },
+  {
+    "path": "configs/recorded_analysis_environment.txt",
+    "source": "B1-fix/analysis_environment.txt",
+    "change": "Verbatim historical environment record; not an installation lock",
+    "sha256": "98d793f834a5508b208a8dad1c7f1afdef79577ba6a23e1b64e737d634d4ce57"
+  },
+  {
+    "path": "data/README.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "2272b0d822e5337f7e4ac126e2c668775f373a17bdd1cac492a96c8d4c68516e"
+  },
+  {
+    "path": "data/b1_frozen_reference.json",
+    "source": "B1-fix/protocol_frozen.json",
+    "change": "Recorded protocol metadata only",
+    "sha256": "5c84dd8022d3a8a0cfe01c0660514f83c251818eca4656d7d4f14358b56d87c6"
+  },
+  {
+    "path": "data/b1_id_mappings.json",
+    "source": "B1-fix/tasks.jsonl",
+    "change": "ID mappings only",
+    "sha256": "9d6c37d32650f6c7c3c48d0e44e4f50d571c5f8acda1ee69850b053ef0d29cf8"
+  },
+  {
+    "path": "data/case_ids.txt",
+    "source": "A7/case_ids.txt",
+    "change": "Verbatim",
+    "sha256": "be68c6b6d076cd0dc86dc65056e9edaec99451cbed09d8c714382833d25b75d3",
+    "source_sha256": "be68c6b6d076cd0dc86dc65056e9edaec99451cbed09d8c714382833d25b75d3"
+  },
+  {
+    "path": "data/frozen_checksums.json",
+    "source": "A7/data_audit.json",
+    "change": "Whitelisted fields",
+    "sha256": "7369b949ef947db8338347182566984cc48b45c3da9f14e14937a88c3a8cada7"
+  },
+  {
+    "path": "data/preparation/legacy/common.py",
+    "source": "A7/common.py",
+    "change": "Verbatim",
+    "sha256": "bf4a89b046ab27d8ddf8c012bd0ffd5e7958591d4d1737a9ead81ff99294eeca",
+    "source_sha256": "bf4a89b046ab27d8ddf8c012bd0ffd5e7958591d4d1737a9ead81ff99294eeca"
+  },
+  {
+    "path": "data/preparation/legacy/prepare.py",
+    "source": "A7/prepare.py",
+    "change": "Verbatim",
+    "sha256": "887e25317ebedff8671d0bb25f12fc151eda6c584623d0b70ae672e317e8f47d",
+    "source_sha256": "887e25317ebedff8671d0bb25f12fc151eda6c584623d0b70ae672e317e8f47d"
+  },
+  {
+    "path": "docs/adaptations.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "a76d64e09ffb73e45a7355fdb6883de8817084fa705e66adfd52b990bd62eeec"
+  },
+  {
+    "path": "docs/examples.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "c6eb15de82a45e9a23d733371922a499ab490e13d1ea55a2b11734ceba482230"
+  },
+  {
+    "path": "docs/experiment_design.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "b5b2d65fb8d41238a66a6169f610c611b9d4e1e23135e15b1085f7fde370ce47"
+  },
+  {
+    "path": "docs/limitations.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "33aa8e10e57250cc19abfe5e0bf2cefa8d38384724726899d328554cff75ab85"
+  },
+  {
+    "path": "docs/publication_status.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "5b4a787b162fa254995adb3aacaf51a3b9ab93e485c85eb27f9f806bbfbf83cb"
+  },
+  {
+    "path": "docs/reproduction.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "ccf6b4ee5260af28c231bd52f19ac5dbdb07fa7404b45a76e68d4c3b2338fecc"
+  },
+  {
+    "path": "docs/research_report.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "9d0ac94eb32c29f668d7a72f700f36805ccffcadb585dc61aab16b1e7cddde6b"
+  },
+  {
+    "path": "evaluation/__init__.py",
+    "source": "Release preparation",
+    "change": "New configuration or publication whitelist",
+    "sha256": "5e53c50388c9b8e6b4885495aa575dcb9f78da974e24ddec799a2260b9898d29"
+  },
+  {
+    "path": "evaluation/legacy/a32/common.py",
+    "source": "A32/common.py",
+    "change": "Verbatim",
+    "sha256": "c3fe7a80ed9d28c398108b4046ef0670ebd986e7f2362deb4ee353b5591a7741",
+    "source_sha256": "c3fe7a80ed9d28c398108b4046ef0670ebd986e7f2362deb4ee353b5591a7741"
+  },
+  {
+    "path": "evaluation/legacy/a32/compare_7b.py",
+    "source": "A32/compare_7b.py",
+    "change": "Verbatim",
+    "sha256": "b942ff585c14542a1d9ec9880382ff1472ec0dce282653f0cd49dbe55dd08fde",
+    "source_sha256": "b942ff585c14542a1d9ec9880382ff1472ec0dce282653f0cd49dbe55dd08fde"
+  },
+  {
+    "path": "evaluation/legacy/a32/config_helpers.py",
+    "source": "A32/config_helpers.py",
+    "change": "Verbatim",
+    "sha256": "b0fb23e173f2e97d2fba9b4af75da9f8b6dc4ff8542cc87ddb90deab72ab9241",
+    "source_sha256": "b0fb23e173f2e97d2fba9b4af75da9f8b6dc4ff8542cc87ddb90deab72ab9241"
+  },
+  {
+    "path": "evaluation/legacy/a32/prepare.py",
+    "source": "A32/prepare.py",
+    "change": "Verbatim",
+    "sha256": "887e25317ebedff8671d0bb25f12fc151eda6c584623d0b70ae672e317e8f47d",
+    "source_sha256": "887e25317ebedff8671d0bb25f12fc151eda6c584623d0b70ae672e317e8f47d"
+  },
+  {
+    "path": "evaluation/legacy/a32/runner.py",
+    "source": "A32/runner.py",
+    "change": "Verbatim",
+    "sha256": "64c2e07722b55b2816e8e3a4247d4e91549c4a3cf97721c445ed0cbbb808af28",
+    "source_sha256": "64c2e07722b55b2816e8e3a4247d4e91549c4a3cf97721c445ed0cbbb808af28"
+  },
+  {
+    "path": "evaluation/legacy/a32/score.py",
+    "source": "A32/score.py",
+    "change": "Verbatim",
+    "sha256": "ea8c417bf6b406ff93615e100b7a0bf0454febf27b99fda84d3ff8f16c7a8a4a",
+    "source_sha256": "ea8c417bf6b406ff93615e100b7a0bf0454febf27b99fda84d3ff8f16c7a8a4a"
+  },
+  {
+    "path": "evaluation/legacy/a32/verify_results.py",
+    "source": "A32/verify_results.py",
+    "change": "Verbatim",
+    "sha256": "0c0ba214cc69822fd9e7459de6b6fa0a263b390e6657467c01cb29632e2112b3",
+    "source_sha256": "0c0ba214cc69822fd9e7459de6b6fa0a263b390e6657467c01cb29632e2112b3"
+  },
+  {
+    "path": "evaluation/legacy/a7/common.py",
+    "source": "A7/common.py",
+    "change": "Verbatim",
+    "sha256": "bf4a89b046ab27d8ddf8c012bd0ffd5e7958591d4d1737a9ead81ff99294eeca",
+    "source_sha256": "bf4a89b046ab27d8ddf8c012bd0ffd5e7958591d4d1737a9ead81ff99294eeca"
+  },
+  {
+    "path": "evaluation/legacy/a7/prepare.py",
+    "source": "A7/prepare.py",
+    "change": "Verbatim",
+    "sha256": "887e25317ebedff8671d0bb25f12fc151eda6c584623d0b70ae672e317e8f47d",
+    "source_sha256": "887e25317ebedff8671d0bb25f12fc151eda6c584623d0b70ae672e317e8f47d"
+  },
+  {
+    "path": "evaluation/legacy/a7/runner.py",
+    "source": "A7/runner.py",
+    "change": "Verbatim",
+    "sha256": "1c74a2fb1deda155d16adeb8a3e5a450564107e71a285bd9d74a870bc2e544da",
+    "source_sha256": "1c74a2fb1deda155d16adeb8a3e5a450564107e71a285bd9d74a870bc2e544da"
+  },
+  {
+    "path": "evaluation/legacy/a7/score.py",
+    "source": "A7/score.py",
+    "change": "Verbatim",
+    "sha256": "05841e6a54c35c63da0c29a4a4c345281c45ef588bb91b27ac0b34d3f1c551a3",
+    "source_sha256": "05841e6a54c35c63da0c29a4a4c345281c45ef588bb91b27ac0b34d3f1c551a3"
+  },
+  {
+    "path": "evaluation/legacy/a7/verify_results.py",
+    "source": "A7/verify_results.py",
+    "change": "Verbatim",
+    "sha256": "2ae5f744027a7a2c7ab1288be55fa2a1003b68c0de6aed8368aaaeb223d88b3d",
+    "source_sha256": "2ae5f744027a7a2c7ab1288be55fa2a1003b68c0de6aed8368aaaeb223d88b3d"
+  },
+  {
+    "path": "evaluation/legacy/a_scoring_audit/README.md",
+    "source": "Release documentation for archived source scope",
+    "change": "New explanatory README",
+    "sha256": "93593655383355ec2aeeed1e1c7d7d1c78f921652d94145f59a985fd1664b4e4"
+  },
+  {
+    "path": "evaluation/legacy/a_scoring_audit/common.py",
+    "source": "A-scoring-audit/common.py",
+    "change": "Verbatim",
+    "sha256": "e04cebd9ee9d13f8c2d17f8f7428f456252797412bbb69b4501070e49e6d4abc",
+    "source_sha256": "e04cebd9ee9d13f8c2d17f8f7428f456252797412bbb69b4501070e49e6d4abc"
+  },
+  {
+    "path": "evaluation/legacy/a_scoring_audit/stage_a.py",
+    "source": "A-scoring-audit/stage_a.py",
+    "change": "Verbatim",
+    "sha256": "7741d252b31fa80cdfcb79c61b33041bf771f6606f5cadb37741d3b9363abb39",
+    "source_sha256": "7741d252b31fa80cdfcb79c61b33041bf771f6606f5cadb37741d3b9363abb39"
+  },
+  {
+    "path": "evaluation/legacy/a_scoring_audit/stats.py",
+    "source": "A-scoring-audit/stats.py",
+    "change": "Verbatim",
+    "sha256": "3a29ada196f917f2439424210738e4c209dac1ae692674a8a6a2f01ebdaa6e5a",
+    "source_sha256": "3a29ada196f917f2439424210738e4c209dac1ae692674a8a6a2f01ebdaa6e5a"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/README.md",
+    "source": "Release documentation for archived source scope",
+    "change": "New explanatory README",
+    "sha256": "e2fbe1581031e72b8f4d250ca98afac871523323786e15ca8481dcdbe58dd102"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/analysis_support.py",
+    "source": "B1-fix/analysis_support.py",
+    "change": "Verbatim",
+    "sha256": "d49fef830ed030aa3963e1f2c6984350064a8ea071d8fc7e174b2a9c35427279",
+    "source_sha256": "d49fef830ed030aa3963e1f2c6984350064a8ea071d8fc7e174b2a9c35427279"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/analyze.py",
+    "source": "B1-fix/analyze.py",
+    "change": "Verbatim",
+    "sha256": "58057331efd9336ea54f5755d557acec7b9445e463681ea9eebafcd6edca292e",
+    "source_sha256": "58057331efd9336ea54f5755d557acec7b9445e463681ea9eebafcd6edca292e"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/extend_analysis.py",
+    "source": "B1-fix/extend_analysis.py",
+    "change": "Verbatim",
+    "sha256": "6ed429fed9a560b77e802f5b646e3accd2ac3fcd5c35c7ac378510ebfc806192",
+    "source_sha256": "6ed429fed9a560b77e802f5b646e3accd2ac3fcd5c35c7ac378510ebfc806192"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/extra_analysis.py",
+    "source": "B1-fix/extra_analysis.py",
+    "change": "Verbatim",
+    "sha256": "df8c49cece59d5ab05efca62b3c1ae057b58d52047eb764ab3293cc60f6eb9d9",
+    "source_sha256": "df8c49cece59d5ab05efca62b3c1ae057b58d52047eb764ab3293cc60f6eb9d9"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/extra_plots.py",
+    "source": "B1-fix/extra_plots.py",
+    "change": "Verbatim",
+    "sha256": "01602871d57963d249c82a91d453f8c3c07f497e0b945701fa20f8e1d4ca6f48",
+    "source_sha256": "01602871d57963d249c82a91d453f8c3c07f497e0b945701fa20f8e1d4ca6f48"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/plot.py",
+    "source": "B1-fix/plot.py",
+    "change": "Verbatim",
+    "sha256": "8e211dcfb1e9d37d4d5b5c1ba634b44f61d853e2e96beaffeec2010d7b4d4712",
+    "source_sha256": "8e211dcfb1e9d37d4d5b5c1ba634b44f61d853e2e96beaffeec2010d7b4d4712"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/refine_zero_states.py",
+    "source": "B1-fix/refine_zero_states.py",
+    "change": "Verbatim",
+    "sha256": "0954184cc8502cc032705885372bc08e7f9c46626e09bfdf546140787f2ec77e",
+    "source_sha256": "0954184cc8502cc032705885372bc08e7f9c46626e09bfdf546140787f2ec77e"
+  },
+  {
+    "path": "evaluation/legacy/b1_analysis/score_distribution.py",
+    "source": "B1-fix/score_distribution.py",
+    "change": "Verbatim",
+    "sha256": "7b41118f585d2a2469eb53c8a8d5ce9348b12f5605de34bdce1b44dd2af5a4a7",
+    "source_sha256": "7b41118f585d2a2469eb53c8a8d5ce9348b12f5605de34bdce1b44dd2af5a4a7"
+  },
+  {
+    "path": "evaluation/legacy/b1_fix/core.py",
+    "source": "B1-fix/core.py",
+    "change": "Verbatim",
+    "sha256": "3fbcbd4cbec9976257603d5328884420d06831809548cf5b33bd2d89872af3d3",
+    "source_sha256": "3fbcbd4cbec9976257603d5328884420d06831809548cf5b33bd2d89872af3d3"
+  },
+  {
+    "path": "evaluation/legacy/b1_fix/evaluate_constrained.py",
+    "source": "B1-fix/evaluate_constrained.py",
+    "change": "Verbatim",
+    "sha256": "5849f4f82afd2d4d683f625a1b664bda760cdb290cd02b7976b841d5a2c09a2e",
+    "source_sha256": "5849f4f82afd2d4d683f625a1b664bda760cdb290cd02b7976b841d5a2c09a2e"
+  },
+  {
+    "path": "evaluation/legacy/b1_fix/json_constraint.py",
+    "source": "B1-fix/json_constraint.py",
+    "change": "Verbatim",
+    "sha256": "b46670b461f9e30e64448ee609c07fd644b2bdf4ef05fbd0c5ee02b3ef08b358",
+    "source_sha256": "b46670b461f9e30e64448ee609c07fd644b2bdf4ef05fbd0c5ee02b3ef08b358"
+  },
+  {
+    "path": "evaluation/legacy/b1_fix/recovery.py",
+    "source": "B1-fix/recovery.py",
+    "change": "Verbatim",
+    "sha256": "3c3f1e90a663895ccc28d31fee2904b24698a998d3b6ac18dbb3a69dd9247788",
+    "source_sha256": "3c3f1e90a663895ccc28d31fee2904b24698a998d3b6ac18dbb3a69dd9247788"
+  },
+  {
+    "path": "evaluation/legacy/b1_fix/runner_constrained.py",
+    "source": "B1-fix/runner_constrained.py",
+    "change": "Verbatim",
+    "sha256": "8537af530c6073d2828f3081b1a75755213f733cc0c24c8667539ce5980706a9",
+    "source_sha256": "8537af530c6073d2828f3081b1a75755213f733cc0c24c8667539ce5980706a9"
+  },
+  {
+    "path": "evaluation/metrics.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "0976d0648090e3ebc47f31423174995932d953555b34d8485304c534707238d9"
+  },
+  {
+    "path": "figures/normalized_weight_scatter.svg",
+    "source": "Stage report/figures/normalized_weight_scatter.svg",
+    "change": "Verbatim",
+    "sha256": "016ae3584575befddbb2263957db3ca7be05bc673dd32766a014cd5066492f09",
+    "source_sha256": "016ae3584575befddbb2263957db3ca7be05bc673dd32766a014cd5066492f09"
+  },
+  {
+    "path": "figures/suspicion_state_transitions.svg",
+    "source": "Stage report/figures/suspicion_state_transitions.svg",
+    "change": "Verbatim",
+    "sha256": "135bbb6f65da894be6a5ee9be92d9db63cf642fdc3bc5684c2fc0ab52efc2029",
+    "source_sha256": "135bbb6f65da894be6a5ee9be92d9db63cf642fdc3bc5684c2fc0ab52efc2029"
+  },
+  {
+    "path": "prompts/localization.txt",
+    "source": "A7/instruction.txt",
+    "change": "Verbatim",
+    "sha256": "3fbb8ca2bd05eb356e4175469242014fa7f8fc915bf223f5d88c923aa371eb4b",
+    "source_sha256": "3fbb8ca2bd05eb356e4175469242014fa7f8fc915bf223f5d88c923aa371eb4b"
+  },
+  {
+    "path": "prompts/original_b1_array.txt",
+    "source": "B1-fix/original_instruction.txt",
+    "change": "Verbatim",
+    "sha256": "1b87fa5f05fea3f662e1bace5804d54937a1793e421456daf3d8dc684ad1c643",
+    "source_sha256": "1b87fa5f05fea3f662e1bace5804d54937a1793e421456daf3d8dc684ad1c643"
+  },
+  {
+    "path": "prompts/suspicion_scoring.txt",
+    "source": "B1-fix/protocol_prompts.json",
+    "change": "Exact template value; terminal newline",
+    "sha256": "cebe9580e5be6c011804f663c14517a58b4c4e1d3fcba9f339160cdc823166ff"
+  },
+  {
+    "path": "provenance/source_map.json",
+    "source": "This release provenance index",
+    "change": "Complete source mapping; self hash omitted to avoid recursion"
+  },
+  {
+    "path": "publication_allowlist.txt",
+    "source": "Release preparation",
+    "change": "New configuration or publication whitelist",
+    "sha256": "7e7e594121aa38d8c64b3b68f334229854d323c6de3d4d656d4a017fd5c7cf45"
+  },
+  {
+    "path": "requirements-gpu.txt",
+    "source": "Release preparation",
+    "change": "New configuration or publication whitelist",
+    "sha256": "c4abe018a3ba2ec249ab37977b6b50576becdda858c2dbc96e2939bf980e0420"
+  },
+  {
+    "path": "requirements.txt",
+    "source": "Release preparation",
+    "change": "New configuration or publication whitelist",
+    "sha256": "731a2d23525388130f839d9a18202f755d8266b3ba04d3f13b577d609f58dec3"
+  },
+  {
+    "path": "results/README.md",
+    "source": "Release documentation based on audited A/B1-fix records and report(3)-(5)",
+    "change": "New public text; no clinical narratives or private paths",
+    "sha256": "9c0058238b04cd42196f6e5641bc2e08cc05a0fb9b22609e97f2ff431c28c0e1"
+  },
+  {
+    "path": "results/examples_numeric.json",
+    "source": "Reviewed score vectors",
+    "change": "IDs and numerical results only",
+    "sha256": "30f5ec88e45fb30e57e7667ad25b3121aa18e4f9205d3e2a5957d27c7c717396"
+  },
+  {
+    "path": "results/records/a_detection.jsonl",
+    "source": "B1-fix/A_history/all_rescored_records.jsonl",
+    "change": "Only IDs, original target and canonical predictions; text/explanations/paths/tokens removed",
+    "sha256": "cde2f8796c4d586f0f9301a3daec34fcb29f9ad198119fa6b8990060a08a857c"
+  },
+  {
+    "path": "results/records/b1_fix_scores.jsonl",
+    "source": "B1-fix/analysis/all_outputs_and_scores.jsonl",
+    "change": "IDs and integer vectors only; map to frozen original indices",
+    "sha256": "cb2fc2f6d21e701d1c7601a092c0775a4be38517300e7b206c1d38c33669e047"
+  },
+  {
+    "path": "results/summaries/a_parser_audit.json",
+    "source": "A-scoring-audit/results/stage_a_final/summary.json",
+    "change": "Whitelist numeric audit endpoints; remove local source paths",
+    "sha256": "396c8391be2597f36d4a616e468ff1491b58a1d91949393d0f2adc65bfc25486"
+  },
+  {
+    "path": "results/summaries/b1_fix_reported_intervals.json",
+    "source": "B1-fix/analysis/summary.json",
+    "change": "Original reported intervals; no resampling",
+    "sha256": "d38bc7dc03b29aed153c2279cc478373fc9e80f917c7b746bf738bf2b6df710a"
+  },
+  {
+    "path": "results/summaries/b2_c1_reported.json",
+    "source": "report(3).md",
+    "change": "Explicit report transcription; not invented per-case outputs",
+    "sha256": "edca8e179945309e233c78fa4f1fdb46ac7f2cd856d282f696af02438e2b253a"
+  },
+  {
+    "path": "results/summaries/normalized_reported_intervals.json",
+    "source": "report(4).md",
+    "change": "Transcribed intervals; original normalization bootstrap script unavailable locally",
+    "sha256": "9c143b5b7b9f07d36d38d91081193f11a56d00b5526eff0c9f745d83fbc2aa18"
+  },
+  {
+    "path": "results/summaries/oracle_reported.json",
+    "source": "B1-fix/analysis/oracle_summary.json",
+    "change": "Numerical JSON content unchanged",
+    "sha256": "21d1b3473799c662bd417e46b69000bb4b04c2779c7bea12067829adb8fc2aee"
+  },
+  {
+    "path": "results/summaries/point_estimates.json",
+    "source": "Audited numeric exports",
+    "change": "CPU adapter point estimates compared with historical files",
+    "sha256": "a2d3b096347f7800ec6a5e53b1c32559cb8303d25c72a648cd360bea0359ceff"
+  },
+  {
+    "path": "scripts/download_data.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "ff6dbbfd4c972b2f244f8c25f7ebf08069a7f3b9c52d3bb7843e51e55c9c2e45"
+  },
+  {
+    "path": "scripts/plot_summary.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "bf3d5820bdeb0ba9dd53bc1ffa91cd51ba7398026b55cf5b62e8e3fd6d932dcd"
+  },
+  {
+    "path": "scripts/prepare_b1.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "6db9b9c2713f8c133e399d66886811072cc45cd0f2bf95e0964944188c7209ab"
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "dbba88c3a2fc898b71025b46221c04e7edb0c57a9d3b96d11c918e1e3ff42244"
+  },
+  {
+    "path": "scripts/reproduce.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "ddfb414d7ece2ede39aff1739831b8b62516c988157a5926f84b5fdc74e641bf"
+  },
+  {
+    "path": "scripts/run_inference.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "f65a9bfcb39675d7c9f50f91333eee41562be4af4d2d7ec78d068bc5c914d642"
+  },
+  {
+    "path": "tests/test_metrics.py",
+    "source": "Release adapter; historical formulas and input protocols",
+    "change": "New portable wrapper/CPU verification; see docs/adaptations.md",
+    "sha256": "9f8004d91ec13eeb92fc575ee30c03ad30935de5f55417bb074a2a5f8e7c1905"
+  }
+]

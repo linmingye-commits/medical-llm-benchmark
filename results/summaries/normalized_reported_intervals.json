@@ -1,0 +1,23 @@
+{
+  "source": "report(4).md",
+  "bootstrap_resamples": 10000,
+  "seed": 20261128,
+  "mean_drop_percentage_point_ci95": {
+    "7b_all": [
+      -2.84,
+      7.16
+    ],
+    "32b_all": [
+      4.39,
+      17.11
+    ],
+    "7b_A_persistent": [
+      -2.08,
+      15.67
+    ],
+    "32b_A_persistent": [
+      -0.57,
+      15.06
+    ]
+  }
+}

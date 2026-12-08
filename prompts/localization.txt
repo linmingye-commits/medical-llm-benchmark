@@ -1,0 +1,4 @@
+Review the numbered clinical case below. It contains either one medical error
+or no medical error. If there is an error, return only the number of the
+sentence containing it. If there is no error, return only NONE.
+

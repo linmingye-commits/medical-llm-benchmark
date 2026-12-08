@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the repository, original MEDEC paper, and relevant prior work. The collective software name does not establish a paper author list or author order. No paper byline has been determined."
+title: "Counterfactual Evaluation of Medical Error Detection"
+type: software
+authors:
+  - name: "Medical LLM Benchmark contributors"
+repository-code: "https://github.com/linmingye-commits/medical-llm-benchmark"
+url: "https://github.com/linmingye-commits/medical-llm-benchmark"
+abstract: "Paired clinical error detection, absolute suspicion scoring, normalized suspicion weights, and zero-state evaluation."
