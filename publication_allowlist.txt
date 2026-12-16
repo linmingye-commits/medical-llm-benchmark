@@ -74,6 +74,15 @@ publication_allowlist.txt
 requirements-gpu.txt
 requirements.txt
 results/README.md
+results/deepseek-comparison.md
+results/deepseek-flash/README.md
+results/deepseek-flash/records.jsonl
+results/deepseek-flash/summary.json
+results/deepseek-flash/summary.svg
+results/deepseek-v4-pro/README.md
+results/deepseek-v4-pro/records.jsonl
+results/deepseek-v4-pro/summary.json
+results/deepseek-v4-pro/summary.svg
 results/examples_numeric.json
 results/gpt-5.4-mini/README.md
 results/gpt-5.4-mini/records.jsonl
