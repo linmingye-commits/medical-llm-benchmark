@@ -86,6 +86,20 @@
 !/scripts/reproduce.py
 !/scripts/run_inference.py
 !/tests/test_metrics.py
+!/docs/external_evaluation.md
+!/docs/submission_schema.json
+!/evaluation/benchmark.py
+!/evaluation/submission.py
+!/tests/test_submission.py
+!/adapters/qwen_a2.py
+!/tests/test_a2.py
+!/docs/a2.md
+!/scripts/a2.sbatch
+!/figures/four_models.svg
+!/results/records/four_models.jsonl
+!/results/summaries/four_models.json
+!/scripts/a2_72b.sbatch
+!/scripts/replay_four.py
 # Private execution/output areas stay excluded even if added later.
 /local/
 /.venv/

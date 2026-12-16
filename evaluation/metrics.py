@@ -135,3 +135,20 @@ def threshold_oracle(records):
     return dict(pairs=len(records),classification_counts=dict(groups),
                 feasible=feasible,best_global_unique=best,best_thresholds=best_thresholds,
                 retrospective=True,rule='unique maximum localization; release if max < threshold')
+
+
+def separates(error, corrected, target):
+    """Strict pooled top-1 on a pair of validated, aligned score vectors."""
+    return error[target] > max(error[:target] + error[target+1:] + corrected)
+
+
+def paired_separation(pairs, total):
+    """PSR on all expected cases. Invalid pairs receive no credit."""
+    if not 0 < total or len(pairs) > total:
+        raise ValueError('Invalid PSR denominator')
+    passed = 0
+    for r in pairs:
+        validate_scores(r)
+        passed += separates(r['error_scores'], r['corrected_scores'], r['target'])
+    return dict(passed=passed, total=total, invalid_pairs=total-len(pairs),
+                rate=passed/total)

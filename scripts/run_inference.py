@@ -17,6 +17,18 @@ def main():
  if a.run_dir.exists():raise FileExistsError('Use a fresh directory; historical results are never overwritten')
  if a.execute and not os.environ.get('SLURM_JOB_ID'):raise RuntimeError('Run GPU inference through Slurm')
  if a.execute and not a.model_path.is_dir():raise FileNotFoundError(a.model_path)
+ # Verify against versioned references before trusting a local manifest.
+ expected=json.loads((R/'data/frozen_checksums.json').read_text())['sha256']
+ if a.experiment=='a':
+  original=json.loads((a.data_dir/'data_audit.json').read_text())['sha256']
+  if original!=expected:raise ValueError('A input manifest differs from frozen reference')
+ else:
+  for name in ['gold.jsonl','smoke_gold.jsonl','case_ids.txt','number_mapping.jsonl']:
+   if sha(a.data_dir/name)!=expected[name]:raise ValueError('Frozen checksum mismatch: '+name)
+  ref=json.loads((R/'data/b1_frozen_reference.json').read_text())
+  if sha(a.data_dir/'tasks.jsonl')!=ref['tasks_sha256']:raise ValueError('Frozen B1 tasks differ')
+  if sha(R/'evaluation/legacy/b1_fix/json_constraint.py')!=ref['grammar_sha256']:
+   raise ValueError('B1 grammar differs from frozen reference')
  a.run_dir.mkdir(parents=True)
  changes=[]
  if a.experiment=='a':

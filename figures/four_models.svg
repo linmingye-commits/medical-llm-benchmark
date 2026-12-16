@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" text-anchor="middle" fill="#19324b">
+<text x="280" y="33" font-size="22">A2 decisions</text>
+<path d="M70 325h445" stroke="#dce4ec"/><text x="41" y="330">0%</text>
+<path d="M70 271h445" stroke="#dce4ec"/><text x="41" y="276">20%</text>
+<path d="M70 217h445" stroke="#dce4ec"/><text x="41" y="222">40%</text>
+<path d="M70 163h445" stroke="#dce4ec"/><text x="41" y="168">60%</text>
+<path d="M70 109h445" stroke="#dce4ec"/><text x="41" y="114">80%</text>
+<text x="179" y="69" font-size="18" fill="#195fa4">Localization</text>
+<text x="95" y="363">7B</text>
+<circle cx="95" cy="218.4765625" r="5" fill="#195fa4"/><text x="95" y="205.4765625" fill="#195fa4" font-size="15">39.5%</text>
+<text x="225" y="363">14B</text>
+<circle cx="225" cy="155.1953125" r="5" fill="#195fa4"/><text x="225" y="142.1953125" fill="#195fa4" font-size="15">62.9%</text>
+<text x="355" y="363">32B</text>
+<circle cx="355" cy="156.25" r="5" fill="#195fa4"/><text x="355" y="143.25" fill="#195fa4" font-size="15">62.5%</text>
+<text x="485" y="363">72B</text>
+<circle cx="485" cy="221.640625" r="5" fill="#195fa4"/><text x="485" y="245.640625" fill="#195fa4" font-size="15">38.3%</text>
+<polyline fill="none" stroke="#195fa4" stroke-width="3" points="95,218.4765625 225,155.1953125 355,156.25 485,221.640625"/>
+<text x="393" y="69" font-size="18" fill="#af4810">Repair release</text>
+<circle cx="95" cy="227.96875" r="5" fill="#af4810"/><text x="95" y="251.96875" fill="#af4810" font-size="15">35.9%</text>
+<circle cx="225" cy="295.46875" r="5" fill="#af4810"/><text x="225" y="319.46875" fill="#af4810" font-size="15">10.9%</text>
+<circle cx="355" cy="290.1953125" r="5" fill="#af4810"/><text x="355" y="314.1953125" fill="#af4810" font-size="15">12.9%</text>
+<circle cx="485" cy="135.15625" r="5" fill="#af4810"/><text x="485" y="122.15625" fill="#af4810" font-size="15">70.3%</text>
+<polyline fill="none" stroke="#af4810" stroke-width="3" points="95,227.96875 225,295.46875 355,290.1953125 485,135.15625"/>
+<text x="830" y="33" font-size="22">Paired outcomes</text>
+<path d="M620 325h445" stroke="#dce4ec"/><text x="591" y="330">0%</text>
+<path d="M620 271h445" stroke="#dce4ec"/><text x="591" y="276">10%</text>
+<path d="M620 217h445" stroke="#dce4ec"/><text x="591" y="222">20%</text>
+<path d="M620 163h445" stroke="#dce4ec"/><text x="591" y="168">30%</text>
+<path d="M620 109h445" stroke="#dce4ec"/><text x="591" y="114">40%</text>
+<text x="729" y="69" font-size="18" fill="#7144ab">BCR</text>
+<text x="645" y="363">7B</text>
+<circle cx="645" cy="289.140625" r="5" fill="#7144ab"/><text x="645" y="313.140625" fill="#7144ab" font-size="15">6.6%</text>
+<text x="775" y="363">14B</text>
+<circle cx="775" cy="291.25" r="5" fill="#7144ab"/><text x="775" y="315.25" fill="#7144ab" font-size="15">6.2%</text>
+<text x="905" y="363">32B</text>
+<circle cx="905" cy="284.921875" r="5" fill="#7144ab"/><text x="905" y="308.921875" fill="#7144ab" font-size="15">7.4%</text>
+<text x="1035" y="363">72B</text>
+<circle cx="1035" cy="194.21875" r="5" fill="#7144ab"/><text x="1035" y="218.21875" fill="#7144ab" font-size="15">24.2%</text>
+<polyline fill="none" stroke="#7144ab" stroke-width="3" points="645,289.140625 775,291.25 905,284.921875 1035,194.21875"/>
+<text x="943" y="69" font-size="18" fill="#007363">PSR</text>
+<circle cx="645" cy="276.484375" r="5" fill="#007363"/><text x="645" y="263.484375" fill="#007363" font-size="15">9.0%</text>
+<circle cx="775" cy="168.90625" r="5" fill="#007363"/><text x="775" y="155.90625" fill="#007363" font-size="15">28.9%</text>
+<circle cx="905" cy="198.4375" r="5" fill="#007363"/><text x="905" y="185.4375" fill="#007363" font-size="15">23.4%</text>
+<circle cx="1035" cy="143.59375" r="5" fill="#007363"/><text x="1035" y="130.59375" fill="#007363" font-size="15">33.6%</text>
+<polyline fill="none" stroke="#007363" stroke-width="3" points="645,276.484375 775,168.90625 905,198.4375 1035,143.59375"/>
+</g></svg>

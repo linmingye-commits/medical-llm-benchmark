@@ -4,6 +4,19 @@ Public course research repository. **No project code LICENSE has been selected
 or granted. No claim of first proposing paired evaluation is made.**
 See [license status](LICENSE_STATUS.md) before reusing project code.
 
+## Evaluate your own model
+
+Use the [external evaluation guide](docs/external_evaluation.md) to export
+blinded prompts, run any model independently and score raw JSONL predictions.
+The CPU scorer supports either track alone, paired model comparisons and SVG
+reports. Keep the original response text and completion status.
+
+```bash
+python3 -m evaluation.benchmark --help
+```
+
+See [A2 constrained localization](docs/a2.md) for the separate Qwen replication protocol.
+
 ## Research question
 
 Does an LLM discriminate medical correctness, or does a high localization score
@@ -61,7 +74,40 @@ raw free-form model answers, UW data, hospital data, model weights or private
 machine configuration. Publication of the reviewed numeric-only case records
 and case IDs was explicitly approved by the project owner on 2026-12-08.
 
-## Main results
+## Four-model results · 256 matched cases
+
+**72B led both paired metrics despite the lowest error localization rate.**
+14B located 161 errors but released only 28 repairs. 72B located 98 errors
+and released 180 repairs. The ranking depends on what the evaluation rewards.
+
+| Qwen2.5-Instruct | Localization | Repair release | Both correct (BCR) | Paired separation (PSR) |
+|---|---:|---:|---:|---:|
+| 7B | 39.45% | 35.94% | 6.64% (17) | 8.98% (23) |
+| 14B | 62.89% | 10.94% | 6.25% (16) | 28.91% (74) |
+| 32B | 62.50% | 12.89% | 7.42% (19) | 23.44% (60) |
+| 72B | 38.28% | 70.31% | 24.22% (62) | 33.59% (86) |
+
+![Localization and release compared with paired outcomes](figures/four_models.svg)
+
+- **BCR** requires a correct location and a separate NONE decision on the repair.
+  A2 constrained generation produced 2,048 valid answers. All 2,045 previously
+  parseable first-line answers agreed with A2 in this sample.
+- **PSR** requires the erroneous target to strictly outrank every other segment
+  across both B1-fix versions. Ties fail. An all-zero repair can pass.
+  This retrospective ranking measure assumes comparable scores across versions.
+  A high repair score can still pass, so PSR cannot establish actual release.
+  A2 and B1-fix use different prompts. Normalized weights are supplementary.
+
+Replay the table from [numeric records](results/README.md) on CPU with Python 3.10+.
+
+```bash
+python3 scripts/replay_four.py
+```
+
+The historical inference wrapper covers 7B and 32B. The A2 adapter supports
+all four sizes. The 14B and 72B B1 generation jobs are not packaged here.
+
+## Historical two-model results · free generation
 
 | Metric | Qwen2.5-7B-Instruct | Qwen2.5-32B-Instruct |
 |---|---:|---:|

@@ -7,6 +7,17 @@ from evaluation.legacy.b1_fix.core import parse,check_parser
 from evaluation.legacy.a_scoring_audit.common import parse_a_strict,parse_a_firstline
 
 class MetricTests(unittest.TestCase):
+ def test_psr(self):
+    for e,c,ok in [([0,0],[0,0],False),([8,8],[0,0],False),
+                   ([9,0],[9,0],False),([9,0],[0,9],False),
+                   ([9,0],[0,10],False),([9,0],[0,8],True),
+                   ([9,0],[0,0],True)]:
+        self.assertEqual(separates(e,c,0),ok)
+    for m in ['7b','32b']:
+        data=[json.loads(x) for x in (R/'results/records/b1_fix_scores.jsonl').read_text().splitlines()]
+        rows=[r for r in data if r['model']==m]
+        self.assertEqual(paired_separation(rows,256)['passed'],threshold_oracle(rows)['feasible'])
+
  def test_original_parser(self):check_parser()
  def test_ascii_and_firstline_boundaries(self):
   self.assertEqual(parse_a_strict('0',[0],True,False)[0],'0')

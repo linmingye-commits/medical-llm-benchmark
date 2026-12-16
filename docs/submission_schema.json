@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MEDEC external prediction, one JSONL line",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model", "request_id", "protocol", "raw_output", "finish_reason"],
+  "properties": {
+    "model": {"type": "string", "pattern": "\\S"},
+    "request_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "protocol": {"enum": ["free", "json_schema", "constrained"]},
+    "raw_output": {"type": "string"},
+    "finish_reason": {"enum": ["stop", "length", "error"]}
+  }
+}
