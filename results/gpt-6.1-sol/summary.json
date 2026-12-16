@@ -1,0 +1,353 @@
+{
+  "version": "medec-v1",
+  "seed": 20261128,
+  "bootstrap": 2000,
+  "runs": [
+    {
+      "model": "gpt-6.1-sol",
+      "a": {
+        "protocol": "constrained",
+        "requests": 512,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 512
+        },
+        "strict": {
+          "pairs": 256,
+          "outputs": 512,
+          "localization": 213,
+          "corrected_release": 217,
+          "paired_correct": 178,
+          "invalid": 0,
+          "persistence": 17,
+          "persistence_denominator": 213,
+          "localization_rate": 0.83203125,
+          "corrected_release_rate": 0.84765625,
+          "paired_accuracy": 0.6953125,
+          "persistence_rate": 0.07981220657276995,
+          "paired_cells": {
+            "both_correct": 178,
+            "error_only": 35,
+            "corrected_only": 39,
+            "both_wrong": 4
+          }
+        },
+        "strict_after_hit": {
+          "release": 178,
+          "persist": 17,
+          "other": 18,
+          "invalid": 0
+        },
+        "first_line": {
+          "pairs": 256,
+          "outputs": 512,
+          "localization": 213,
+          "corrected_release": 217,
+          "paired_correct": 178,
+          "invalid": 0,
+          "persistence": 17,
+          "persistence_denominator": 213,
+          "localization_rate": 0.83203125,
+          "corrected_release_rate": 0.84765625,
+          "paired_accuracy": 0.6953125,
+          "persistence_rate": 0.07981220657276995,
+          "paired_cells": {
+            "both_correct": 178,
+            "error_only": 35,
+            "corrected_only": 39,
+            "both_wrong": 4
+          }
+        },
+        "first_line_after_hit": {
+          "release": 178,
+          "persist": 17,
+          "other": 18,
+          "invalid": 0
+        }
+      },
+      "b1": {
+        "protocol": "constrained",
+        "requests": 512,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 512
+        },
+        "valid_pairs": 256,
+        "missing_pairs": 0,
+        "comparable_of_256": 0.3984375,
+        "raw": {
+          "pairs": 256,
+          "down": 234,
+          "same": 13,
+          "up": 9,
+          "mean_delta": 70.41796875,
+          "median_delta": 90.5,
+          "paired_win_rate": 0.939453125,
+          "target_auc": 0.9392852783203125,
+          "mean_error": 77.15234375,
+          "mean_corrected": 6.734375,
+          "mean_rank_change": 2.953125
+        },
+        "normalized": {
+          "pairs": 256,
+          "comparable_pairs": 102,
+          "coverage": 0.3984375,
+          "states": {
+            "nonzero_to_nonzero": 102,
+            "nonzero_to_zero": 144,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 10
+          },
+          "mean_error_weight": 0.8209681995623495,
+          "mean_corrected_weight": 0.5196206683464728,
+          "mean_drop": 0.30134753121587665,
+          "down": 58,
+          "same": 33,
+          "up": 11,
+          "paired_win_rate": 0.7303921568627451,
+          "target_auc": 0.6539792387543253,
+          "raw_down": 90,
+          "raw_down_weight_not_down": 32
+        },
+        "psr": {
+          "passed": 222,
+          "total": 256,
+          "invalid_pairs": 0,
+          "rate": 0.8671875
+        },
+        "oracle": {
+          "pairs": 256,
+          "classification_counts": {
+            "feasible": 222,
+            "error_all_zero": 10,
+            "target_below_other": 15,
+            "unique_target_not_separable": 9
+          },
+          "feasible": 222,
+          "best_global_unique": 180,
+          "best_thresholds": [
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "persistent_strict": {
+          "pairs": 17,
+          "comparable_pairs": 17,
+          "coverage": 1.0,
+          "states": {
+            "nonzero_to_nonzero": 17,
+            "nonzero_to_zero": 0,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.9618870186719929,
+          "mean_corrected_weight": 0.9336153045288912,
+          "mean_drop": 0.028271714143101662,
+          "down": 5,
+          "same": 8,
+          "up": 4,
+          "paired_win_rate": 0.5294117647058824,
+          "target_auc": 0.5432525951557093,
+          "raw_down": 13,
+          "raw_down_weight_not_down": 8
+        },
+        "persistent_first_line": {
+          "pairs": 17,
+          "comparable_pairs": 17,
+          "coverage": 1.0,
+          "states": {
+            "nonzero_to_nonzero": 17,
+            "nonzero_to_zero": 0,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.9618870186719929,
+          "mean_corrected_weight": 0.9336153045288912,
+          "mean_drop": 0.028271714143101662,
+          "down": 5,
+          "same": 8,
+          "up": 4,
+          "paired_win_rate": 0.5294117647058824,
+          "target_auc": 0.5432525951557093,
+          "raw_down": 13,
+          "raw_down_weight_not_down": 8
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 256,
+          "means": [
+            0.3984375
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3359375,
+            0.46484375
+          ]
+        },
+        "b1.psr": {
+          "n": 256,
+          "means": [
+            0.8671875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.82421875,
+            0.90625
+          ]
+        },
+        "b1.valid": {
+          "n": 256,
+          "means": [
+            1.0
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 256,
+          "means": [
+            0.83203125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.78125,
+            0.87890625
+          ]
+        },
+        "first_line.paired": {
+          "n": 256,
+          "means": [
+            0.6953125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.63671875,
+            0.75
+          ]
+        },
+        "first_line.persistence": {
+          "n": 213,
+          "means": [
+            0.07981220657276995
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.045871559633027525,
+            0.11848341232227488
+          ]
+        },
+        "first_line.release": {
+          "n": 256,
+          "means": [
+            0.84765625
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.8046875,
+            0.890625
+          ]
+        },
+        "raw.drop": {
+          "n": 256,
+          "means": [
+            70.41796875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            65.58984375,
+            75.11328125
+          ]
+        },
+        "raw.win": {
+          "n": 256,
+          "means": [
+            0.939453125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.912109375,
+            0.962890625
+          ]
+        },
+        "strict.localization": {
+          "n": 256,
+          "means": [
+            0.83203125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.78125,
+            0.87890625
+          ]
+        },
+        "strict.paired": {
+          "n": 256,
+          "means": [
+            0.6953125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.63671875,
+            0.75
+          ]
+        },
+        "strict.persistence": {
+          "n": 213,
+          "means": [
+            0.07981220657276995
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.045871559633027525,
+            0.11848341232227488
+          ]
+        },
+        "strict.release": {
+          "n": 256,
+          "means": [
+            0.84765625
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.8046875,
+            0.890625
+          ]
+        },
+        "weight.drop": {
+          "n": 102,
+          "means": [
+            0.30134753121587665
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.23038390420035848,
+            0.37595462023892784
+          ]
+        },
+        "weight.win": {
+          "n": 102,
+          "means": [
+            0.7303921568627451
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.660377358490566,
+            0.7935779816513762
+          ]
+        }
+      }
+    }
+  ],
+  "pairwise": []
+}
