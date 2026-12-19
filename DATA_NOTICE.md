@@ -25,4 +25,4 @@ author correction text, free-form explanations, hosts, paths and generation toke
 MEDEC-UW needs pre-approval and a DUA. No UW data, hospital data, private
 clinical notes or restricted clinical materials are included or fetched.
 Publication of case IDs and reviewed numeric results was explicitly approved by
-the project owner on 2026-12-08. Clinical narratives remain excluded.
+the project owner on 2026-12-08. The [paired dataset](data/MEDEC-MS-Paired/DATA_LICENSE.md) additionally distributes the six reviewed MEDEC-MS prompt files, including reference repairs, for validation, test and train.

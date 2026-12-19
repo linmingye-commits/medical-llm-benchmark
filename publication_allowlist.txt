@@ -147,3 +147,12 @@ scripts/run_inference.py
 tests/test_a2.py
 tests/test_metrics.py
 tests/test_submission.py
+data/MEDEC-MS-Paired/DATA_LICENSE.md
+data/MEDEC-MS-Paired/README.md
+data/MEDEC-MS-Paired/manifest.json
+data/MEDEC-MS-Paired/test/a.jsonl
+data/MEDEC-MS-Paired/test/b1.jsonl
+data/MEDEC-MS-Paired/train/a.jsonl
+data/MEDEC-MS-Paired/train/b1.jsonl
+data/MEDEC-MS-Paired/validation/a.jsonl
+data/MEDEC-MS-Paired/validation/b1.jsonl

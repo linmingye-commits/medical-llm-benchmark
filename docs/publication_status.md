@@ -28,7 +28,7 @@ narrative-bearing analysis archive is required for their original pipeline.
 The latest normalization-bootstrap program, B2 executed code/token likelihoods,
 and C1 feature/fold/OOF implementation are still missing from available files.
 
-Clinical narratives and raw free-form outputs are excluded. The owner approved
+The [paired input release](../data/MEDEC-MS-Paired/README.md) includes adapted public MS narratives. Raw free-form outputs remain excluded. The owner approved
 publication of reviewed case IDs and numeric records. Missing auxiliary files
 remain disclosed above and can be added later. No individual paper byline or
 project-wide code license is implied by this release.

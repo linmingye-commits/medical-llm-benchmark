@@ -6,6 +6,8 @@ See [license status](LICENSE_STATUS.md) before reusing project code.
 
 ## Evaluate your own model
 
+[Download the MEDEC-MS Paired inputs](data/MEDEC-MS-Paired/README.md) · 1,485 pairs across validation, test and train. The instructions below cover the original 256 validation pairs.
+
 Use the [external evaluation guide](docs/external_evaluation.md) to export
 blinded prompts, run any model independently and score raw JSONL predictions.
 The CPU scorer supports either track alone, paired model comparisons and SVG
@@ -69,10 +71,8 @@ separately derived discourse-function labels.
 
 MEDEC-MS is covered by the upstream CC BY 4.0 statement; see
 [data access and attribution](data/README.md) and [data notice](DATA_NOTICE.md).
-This repository ships no clinical narratives, author correction text,
-raw free-form model answers, UW data, hospital data, model weights or private
-machine configuration. Publication of the reviewed numeric-only case records
-and case IDs was explicitly approved by the project owner on 2026-12-08.
+The paired input release includes adapted public MEDEC-MS text for both versions.
+Answer keys for the expansion, free-form outputs, UW data and private records are excluded.
 
 ## Four-model results · 256 matched cases
 
