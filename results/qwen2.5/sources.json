@@ -1,0 +1,10 @@
+{
+  "data_revision": "e9173f861b39706946b6a127394992c00535b1e3",
+  "base": "f8ae5394b56f39254eb8b0ccf1bd222883b02cc3",
+  "source_sha256": {
+    "four_models.jsonl": "04ba7156c9d7fec6766881765d56f4c875b39e8e720fd984dbdfe1a2c88c8ce0",
+    "MEDEC-MS_Test269_Qwen2.5_4models.zip": "6ba6065694f2f10cf0f88c91aecbf798f5252d18f1413790160bc2a89cbd29a8",
+    "MEDEC-MS_Train960_Qwen2.5_4models.zip": "95c8dbe204d31f93c59f9126cc9c3528b76cfea04d7bb9e44b1aa2db7fc49b95"
+  },
+  "pairs_sha256": "025d7bb6ff60db66f4f77c4c7377aee6ecc98bff298b5e4bc74bc11d23234098"
+}

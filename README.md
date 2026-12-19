@@ -74,7 +74,17 @@ MEDEC-MS is covered by the upstream CC BY 4.0 statement; see
 The paired input release includes adapted public MEDEC-MS text for both versions.
 Answer keys for the expansion, free-form outputs, UW data and private records are excluded.
 
-## Four-model results · 256 matched cases
+## Qwen2.5-Instruct · 1,485 matched cases
+
+On the 269-pair test split, 32B located more errors than 72B (171 vs. 111).
+When both versions had to be correct, 72B passed 64 pairs and 32B passed 14.
+The three splits agree on the PSR ranking, with 72B highest, followed by 14B, 32B and 7B.
+
+![Qwen localization, both-correct rate and paired separation by split](results/qwen2.5/comparison.svg)
+
+[Full results and CPU replay](results/qwen2.5/README.md) · [Summary CSV](results/qwen2.5/summary.csv) · [Numeric paired records](results/qwen2.5/pairs.jsonl)
+
+## Original four-model validation · 256 matched cases
 
 **72B led both paired metrics despite the lowest error localization rate.**
 14B located 161 errors but released only 28 repairs. 72B located 98 errors

@@ -1,5 +1,7 @@
 # Results, scope and approval
 
+[Qwen2.5-Instruct across all three splits](qwen2.5/README.md) includes the 269-pair replication, 960 supplementary pairs, 256 development pairs and a CPU replay. The original validation files remain unchanged.
+
 records/ contains reviewed numeric-only records whose public release was
 explicitly approved by the project owner on 2026-12-08. Raw model
 responses, explanations, notes and author corrected sentences are excluded.

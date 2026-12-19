@@ -177,3 +177,12 @@
 !/data/MEDEC-MS-Paired/train/b1.jsonl
 !/data/MEDEC-MS-Paired/validation/a.jsonl
 !/data/MEDEC-MS-Paired/validation/b1.jsonl
+!/results/qwen2.5/README.md
+!/results/qwen2.5/comparison.svg
+!/results/qwen2.5/metrics.json
+!/results/qwen2.5/pairs.jsonl
+!/results/qwen2.5/plot.py
+!/results/qwen2.5/replay.py
+!/results/qwen2.5/reported_ci.json
+!/results/qwen2.5/sources.json
+!/results/qwen2.5/summary.csv
