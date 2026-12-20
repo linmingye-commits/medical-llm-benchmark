@@ -1,5 +1,7 @@
 """Offline CLI for external predictions. Never calls a model."""
 import argparse
+import csv
+from .paired_inputs import SPLITS, split_catalog, diagnostics
 import json
 from itertools import combinations
 from pathlib import Path
@@ -89,7 +91,7 @@ def chart(reports):
                          ('first_line.paired','A first-line paired (secondary)'),
                          ('b1.psr','B1 paired separation rate'),
                          ('raw.win','B1 raw paired win'), ('weight.win','B1 weight paired win'),
-                         ('b1.coverage','B1 comparable / 256')]:
+                         ('b1.coverage','B1 comparable / all pairs')]:
             d = r['intervals'].get(k)
             if not d or not d['n']:
                 continue
@@ -106,8 +108,10 @@ def chart(reports):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['export','validate','score'])
-    parser.add_argument('--a-dir', type=Path, default=Path('local/data_a7'))
-    parser.add_argument('--b1-dir', type=Path, default=Path('local/data_b1'))
+    parser.add_argument('--a-dir', type=Path)
+    parser.add_argument('--b1-dir', type=Path)
+    parser.add_argument('--split', choices=[*SPLITS, 'val'], help='Public paired release split')
+    parser.add_argument('--source-dir', type=Path, help='Pinned upstream MEDEC-MS CSV directory')
     parser.add_argument('--a', action='append', type=Path, default=[])
     parser.add_argument('--b1', action='append', type=Path, default=[])
     parser.add_argument('--output', type=Path)
@@ -120,19 +124,35 @@ def main():
         parser.error('Output directory already exists')
     if a.bootstrap < 0:
         parser.error('Bootstrap count must be nonnegative')
+    if a.split and (a.a_dir or a.b1_dir):
+        parser.error('Use either --split or legacy prepared directories')
+    if a.source_dir and not a.split:
+        parser.error('--source-dir requires --split')
+    if a.split == 'val':
+        a.split = 'validation'
+
+    def inputs():
+        if a.split:
+            return split_catalog(a.split, a.source_dir or Path('local/upstream/MEDEC/MEDEC-MS'))
+        b = (a.b1_dir or Path('local/data_b1')) if a.b1 or a.action == 'export' else None
+        return catalog(a.a_dir or Path('local/data_a7'), b)
+
     if a.action == 'export':
         if a.a or a.b1:
             parser.error('Export does not accept predictions')
-        export(catalog(a.a_dir, a.b1_dir), a.output)
-        print('Exported 512 independent prompts per task.')
+        index = inputs()
+        export(index, a.output)
+        print('Exported', len(index['a']), 'independent prompts per task.')
         return
     if not (a.a or a.b1) or (a.a and a.b1 and len(a.a)!=len(a.b1)):
         parser.error('Provide --a and/or --b1, with matching run counts if both')
-    index = catalog(a.a_dir, a.b1_dir if a.b1 else None)
+    index = inputs()
     runs = []
     for i in range(max(len(a.a), len(a.b1))):
         files = {k: paths[i] for k, paths in [('a',a.a),('b1',a.b1)] if paths}
         report, records = evaluate(index, files)
+        if 'b1' in files:
+            report['b1']['funnel'] = diagnostics(records)
         if any(r['model']==report['model'] for r, _ in runs):
             parser.error('Use a distinct model/run label for each submission')
         print(json.dumps({'model':report['model'], 'failures':{k:report[k]['failures'] for k in files},
@@ -150,12 +170,31 @@ def main():
     reports = [r for r,_ in runs]
     result = dict(version='medec-v1', seed=a.seed, bootstrap=a.bootstrap,
                   runs=reports, pairwise=comparisons)
+    if a.split:
+        result.update(version='medec-ms-paired-v1', split=a.split)
     if len(runs)>2:
         result['all_common'] = intervals([g for _,g in runs], 0, a.seed)
     a.output.mkdir(parents=True, exist_ok=False)
     (a.output/'summary.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n', encoding='utf8')
     (a.output/'summary.svg').write_text(chart(reports), encoding='utf8')
-    print('Saved summary.json and summary.svg in', a.output)
+    with (a.output/'summary.csv').open('x', encoding='utf8', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['split','model','pairs','A_protocol','B1_protocol','localization',
+                         'release','BCR','persistence','A_invalid','B1_valid_pairs','PWR',
+                         'PSR','reverse_PSR','normalized_coverage'])
+        for r in reports:
+            ar, br = r.get('a', {}), r.get('b1', {})
+            strict = ar.get('strict', {})
+            label = r['model']
+            if label.lstrip().startswith(('=', '+', '-', '@')):
+                label = "'" + label
+            writer.writerow([a.split or 'validation', label, len(index['a'])//2,
+                             ar.get('protocol'), br.get('protocol'), strict.get('localization_rate'),
+                             strict.get('corrected_release_rate'), strict.get('paired_accuracy'),
+                             strict.get('persistence_rate'), strict.get('invalid'), br.get('valid_pairs'),
+                             br.get('raw', {}).get('paired_win_rate'), br.get('psr', {}).get('rate'),
+                             br.get('funnel', {}).get('reverse_rate'), br.get('coverage')])
+    print('Saved summary.csv, summary.json and summary.svg in', a.output)
 
 
 if __name__ == '__main__':

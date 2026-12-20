@@ -142,11 +142,13 @@ def evaluate(index, files):
                       corrected_scores=c['b1']['corrected']) for cid, c in records.items()
                  if None not in c['b1'].values()]
         norm = normalized(pairs)
-        report['b1'].update(valid_pairs=len(pairs), missing_pairs=256-len(pairs),
-                            comparable_of_256=norm['comparable_pairs']/256,
+        report['b1'].update(valid_pairs=len(pairs), missing_pairs=len(records)-len(pairs),
+                            coverage=norm['comparable_pairs']/len(records),
                             raw=suspicion(pairs), normalized=norm,
                             psr=paired_separation(pairs, len(records)),
                             oracle=threshold_oracle(pairs) if pairs else None)
+        if len(records) == 256:
+            report['b1']['comparable_of_256'] = report['b1']['coverage']
         if 'a' in files:
             for mode in MODES:
                 group = [p for p in pairs if all(ans[mode] == str(p['target'])

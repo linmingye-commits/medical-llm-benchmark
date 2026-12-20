@@ -5,7 +5,21 @@ It sends no requests, loads no weights and needs no Slurm environment. Run from
 the repository root. Keep all task and raw prediction files private under
 `local/`. See [data attribution and usage](../DATA_NOTICE.md).
 
-## 1. Prepare once
+## 1. Choose a split
+
+Use the released [inputs](../data/MEDEC-MS-Paired/README.md) for inference. Save predictions separately, following section 2 below. From a current checkout, run the following for the 269-pair test split.
+
+```bash
+python3 scripts/download_data.py --split test
+python3 -m evaluation.benchmark validate --split test --a local/my-model/test/a.jsonl --b1 local/my-model/test/b1.jsonl
+python3 -m evaluation.benchmark score --split test --a local/my-model/test/a.jsonl --b1 local/my-model/test/b1.jsonl --output local/my-model/test-report
+```
+
+Use `train` (960 pairs), `test` (269) or `validation` (256, alias `val`) consistently in the command and paths. Downloading with `--split all` prepares all three for separate evaluation. Only the download step accesses the network. For offline use, give the scorer `--source-dir` pointing to a directory containing the pinned CSV. The scorer reconstructs references locally, verifies published hashes and refuses any mismatched prompt or ID. Use Python without -O.
+
+The split flag works with export, validate, score, single-track submissions and multiple models. Keep the same split for every model. Each output directory must be new. CSV rates are fractions. Blank fields indicate undefined or absent metrics. Inspect failures even when validation succeeds. The JSON field `b1.funnel` includes reverse PSR, with the repaired target required to outrank every other score in both versions. Forward and reverse use all pairs, counting invalid pairs as failures. Funnel stages count only complete scores. The net difference is exploratory.
+
+### Legacy validation path without --split
 
 If the two prepared directories already exist, skip reconstruction. For a new
 checkout, use the [pinned official data instructions](reproduction.md) or run
@@ -74,14 +88,14 @@ or protocols within a file, unexpected fields, invalid envelope). Validation
 reports response failures without discarding the submission. An error outcome
 cannot receive credit. Strict A requires normal completion and one valid answer.
 First-line A is secondary and can salvage a complete LF/CRLF-terminated answer
-before truncation. Invalid answers remain in the 256-pair A denominator.
+before truncation. Invalid answers remain in the full A denominator.
 
 B1 requires valid JSON, exact keys, integer scores and normal completion.
 A pair with either answer invalid is excluded from score calculations, counted
 in `missing_pairs`, and never treated as all-zero. Report validity alongside
 all scores. Incomplete B1 estimates are conditional and should not be presented
 as full-cohort scores. State counts sum to valid pairs. Normalized coverage
-within valid pairs and `comparable_of_256` have different denominators.
+within valid pairs and `b1.coverage` over all pairs have different denominators.
 See [metric definitions](experiment_design.md).
 
 ## 4. Compare models
@@ -92,6 +106,7 @@ Repeat flags in matching model order. The comparison below uses two files per ru
 python3 -m evaluation.benchmark score --a local/run1/a.jsonl --b1 local/run1/b1.jsonl --a local/run2/a.jsonl --b1 local/run2/b1.jsonl --output local/comparison
 ```
 
+- `summary.csv` gives strict A results, PWR, PSR and supporting rates.
 - `summary.json` contains per-run point estimates and first failure reason per
   invalid response, plus paired comparisons on each metric's common cases.
   `summary.svg` shows selected per-run rates, each with its own denominator.
@@ -101,7 +116,7 @@ python3 -m evaluation.benchmark score --a local/run1/a.jsonl --b1 local/run1/b1.
   Check `same_protocol` before interpreting comparisons. With three or more
   runs, `all_common` gives ordered means on all-model intersections.
 - New 95% intervals use 2,000 seeded, paired case resamples by default.
-  The same 256 IDs are drawn with replacement across runs and both versions.
+  The same case IDs in the chosen split are drawn with replacement across runs and both versions.
   Conditional denominators are recomputed on each draw. Empty draws are
   excluded and counted via `bootstrap_valid`. Bounds select sorted indices
   floor(q × (valid draws − 1)) for q = .025 and .975. These intervals cover
@@ -115,7 +130,7 @@ python3 -m evaluation.benchmark score --a local/run1/a.jsonl --b1 local/run1/b1.
 For each B1 pair, the target in the erroneous note must strictly outscore
 every other segment in that note and every segment in the repair. A tie fails.
 A zero repair vector is valid. An all-zero erroneous vector fails. For this
-metric only, invalid B1 pairs receive zero credit in the full 256 denominator.
+metric, invalid B1 pairs receive zero credit in the full split denominator.
 Missing submission rows still fail validation. See `b1.psr` in each run and
 `intervals["b1.psr"]` for its case-bootstrap interval.
 

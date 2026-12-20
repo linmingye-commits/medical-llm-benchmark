@@ -16,7 +16,7 @@ Read UTF-8 JSONL, one independent conversation per row. Send only the exact `use
 
 - A accepts a zero-based segment number or `NONE`.
 - B1-fix expects an ordered JSON object with one-based keys and integer scores from 0 to 100. All-zero scores are valid.
-- Save the request ID, model, protocol, unedited response and finish reason using the [submission guide](../../docs/external_evaluation.md). The existing 256-pair scorer covers validation only. For test and train, return predictions to the project team for split-specific scoring. This input release omits answer keys and pairing maps. Public source data make reconstruction possible.
+- Save the request ID, model, protocol, unedited response and finish reason using the [submission guide](../../docs/external_evaluation.md). Use the [split-aware scorer](../../docs/external_evaluation.md) for validation, test or train. This input release omits answer keys and pairing maps. Public source data make reconstruction possible.
 
 ## Verify downloaded files
 

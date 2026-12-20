@@ -186,3 +186,6 @@
 !/results/qwen2.5/reported_ci.json
 !/results/qwen2.5/sources.json
 !/results/qwen2.5/summary.csv
+!/evaluation/paired_inputs.py
+!/docs/paired_quickstart_zh.md
+!/tests/test_paired_inputs.py

@@ -6,7 +6,16 @@ See [license status](LICENSE_STATUS.md) before reusing project code.
 
 ## Evaluate your own model
 
-[Download the MEDEC-MS Paired inputs](data/MEDEC-MS-Paired/README.md) · 1,485 pairs across validation, test and train. The instructions below cover the original 256 validation pairs.
+[Download the MEDEC-MS Paired inputs](data/MEDEC-MS-Paired/README.md) · 1,485 pairs across validation, test and train. [中文快速上手](docs/paired_quickstart_zh.md)
+
+Score one split at a time. Use `test` for 269 pairs, `train` for 960 or `validation` for 256. Supply your own predictions in the [submission format](docs/external_evaluation.md).
+
+```bash
+python3 scripts/download_data.py --split test
+python3 -m evaluation.benchmark score --split test --a local/my-model/test/a.jsonl --b1 local/my-model/test/b1.jsonl --output local/my-model/test-report
+```
+
+The download verifies the pinned upstream CSV. Scoring reconstructs the reference in memory and checks every prompt against the public files. The original no-split commands still use prepared validation directories.
 
 Use the [external evaluation guide](docs/external_evaluation.md) to export
 blinded prompts, run any model independently and score raw JSONL predictions.
