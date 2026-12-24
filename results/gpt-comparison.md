@@ -1,5 +1,9 @@
 # GPT results on paired MEDEC-MS cases
 
+[All three splits and pooled results](gpt/README.md) · [Summary CSV](gpt/summary.csv)
+
+## Original validation run
+
 All ten model IDs were evaluated on the same 256 cases using the frozen
 prompts from `1ff4194`, with one independent request per version and task.
 Each model used low reasoning effort, the same constrained answer formats

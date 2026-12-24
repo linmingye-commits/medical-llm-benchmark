@@ -189,3 +189,9 @@
 !/evaluation/paired_inputs.py
 !/docs/paired_quickstart_zh.md
 !/tests/test_paired_inputs.py
+!/results/gpt/README.md
+!/results/gpt/metrics.json
+!/results/gpt/pairs.jsonl
+!/results/gpt/replay.py
+!/results/gpt/sources.json
+!/results/gpt/summary.csv

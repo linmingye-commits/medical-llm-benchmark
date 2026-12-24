@@ -1,0 +1,38 @@
+{
+  "base": "182ec78fa4cfe29e810bbc776c4c3db61e859be5",
+  "models": [
+    "gpt-5.4-mini",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol"
+  ],
+  "validation": "b4b7558",
+  "validation_date": "2026-12-16",
+  "expansion_date": "2026-12-24",
+  "manifest_sha256": "233123cf952bab80f2608e6f0c19424253ec6847aaf9544f99ffbd151a759a69",
+  "pairs_sha256": "88b603c5d9af577bd1bdaa6485eada8d64337fee0a53c7e82c41561ef54e40eb",
+  "counts": {
+    "validation": 256,
+    "test": 269,
+    "train": 960
+  },
+  "requests_per_model": {
+    "validation": 1024,
+    "test": 1076,
+    "train": 3840
+  },
+  "expansion_attempts": {
+    "returned_responses": 49160,
+    "retried_http_status_counts": {
+      "429": 49,
+      "502": 268
+    },
+    "total": 49477
+  }
+}
