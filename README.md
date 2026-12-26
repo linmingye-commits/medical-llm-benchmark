@@ -1,5 +1,7 @@
 # Counterfactual Evaluation of Medical Error Detection
 
+[MedErrBench supplement · 525 new pairs and Qwen results](mederr525/README.md) · [Team instructions](mederr525/README.md#team-quick-start)
+
 Public course research repository. **No project code LICENSE has been selected
 or granted. No claim of first proposing paired evaluation is made.**
 See [license status](LICENSE_STATUS.md) before reusing project code.

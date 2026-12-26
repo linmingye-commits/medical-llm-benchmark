@@ -195,3 +195,15 @@
 !/results/gpt/replay.py
 !/results/gpt/sources.json
 !/results/gpt/summary.csv
+!/mederr525/README.md
+!/mederr525/rebuild.py
+!/mederr525/build_cn.py
+!/mederr525/build_en.py
+!/mederr525/score.py
+!/mederr525/supplement.py
+!/mederr525/verify.py
+!/mederr525/cn.json
+!/mederr525/en.json
+!/mederr525/manifest.json
+!/mederr525/MEDERR_LICENSE.txt
+!/mederr525/qwen_summary.csv
