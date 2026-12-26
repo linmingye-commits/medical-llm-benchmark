@@ -1,0 +1,8 @@
+{
+  "MEDEC-Full-TrainingSet-with-ErrorType.csv": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+  "MEDEC-MS-TestSet-with-GroundTruth-and-ErrorType.csv": "f35e2c3c1e4d98ca900394c4fcff14c2a84752e48ddc83698401da6a360c707e",
+  "MEDEC-MS-ValidationSet-with-GroundTruth-and-ErrorType.csv": "7571aec311e2fb88d9084082af2323aa579d102e1d5e1a06faf930fe4fd3977d",
+  "test/reviewed_data_EN_test.csv": "c563dee68061f1ad95e62dccd424a91fb89f969030d50bfda67cbd1394002542",
+  "train/reviewed_data_EN_train.csv": "b3c0dfc6c059a6f8239df2b890296a4143585741474cbcb2710dfb1b1b3181d8",
+  "validation/reviewed_data_EN_validation.csv": "4e5ae2f604b5ee24cab7296b1341665d76357592c500fd5c71266bbc48c2de71"
+}
