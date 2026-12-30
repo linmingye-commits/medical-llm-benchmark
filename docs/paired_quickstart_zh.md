@@ -1,6 +1,53 @@
 # 给模型评测同学的操作说明
 
-本工具负责校验和评分。继续用你自己的模型调用脚本。已有完整输出可以直接跳到第 3 步。先做 test，约定好预算后再做 train。每个划分单独交付。
+已有完整输出可以直接跳到第 3 步。先做 test，约定好预算后再做 train。每个划分单独交付。
+
+## GPT 统一调用
+
+[调用脚本](../adapters/gpt_responses.py)按[上次 GPT 评测](../results/gpt/README.md)的生成参数整理，适用于支持 Responses API 和正则语法自定义工具的模型。Python 3.10+，只需标准库。请在仓库根目录执行。
+
+先在自己的终端设置环境变量。脚本开头的注释只放占位符。用可信服务商的 HTTPS 地址，包含 `/v1`，脚本会追加 `/responses`。密钥可通过终端隐藏输入，关掉命令回显后操作。请勿把真实配置写入文件或发给合作者。
+
+```bash
+# Bash 示例
+read -r -p 'API base (HTTPS, ending in /v1) ' OPENAI_BASE_URL
+read -r -s -p 'API key ' OPENAI_API_KEY
+echo
+export OPENAI_BASE_URL OPENAI_API_KEY
+MODEL=gpt-5.5
+RUN=gpt55_run1
+SPLIT=test
+```
+
+可选 `test`、`train`、`validation` 或 `new525`。只补跑 MedErrBench 时，先执行 `(cd mederr525 && python3 rebuild.py --prepare)`，然后将 `SPLIT` 设为 `new525`。该选项每个模型共 2,100 个独立请求。
+
+```bash
+# 预览剩余数量，无须配置凭据，不发请求
+python3 adapters/gpt_responses.py --model "$MODEL" --run "$RUN" --split "$SPLIT"
+
+# 实际调用会产生费用。新批次先试跑 A 和 B1 各一条
+python3 adapters/gpt_responses.py --model "$MODEL" --run "$RUN" --split "$SPLIT" --execute --limit 2
+
+# 核对输出后续跑。默认串行，可用 --workers 4 调整并发
+python3 adapters/gpt_responses.py --model "$MODEL" --run "$RUN" --split "$SPLIT" --execute
+unset OPENAI_API_KEY OPENAI_BASE_URL
+```
+
+每次只发送一个原始 `user`。强制使用 `answer` 自定义工具和正则语法，禁用并行工具调用，推理强度为 `low`，输出上限 4,096 tokens（含推理），采样沿用服务默认设置。A 为从 0 开始的合法编号或 `NONE`。B1-fix 为从 1 开始的有序紧凑 JSON 对象。两项都记为 `constrained`。服务端模型可能更新，调用参数相同也可能得到不同答案。
+
+每个运行目录同时只启动一个进程。更换模型、服务地址或脚本版本时换用新的 `RUN`。结果在 `local/runs/$RUN/$SPLIT/`。运行记录不保存服务地址和密钥。传输故障、限流和部分服务端错误最多尝试 5 次，超时重试可能重复计费。中断后沿用原命令，只补尚未写入的请求 ID。已保存的 `length` 或 `error` 不会重抽。回传两份预测时遵循第 4 节说明。
+
+```bash
+OUT="$PWD/local/runs/$RUN/$SPLIT"
+if [ "$SPLIT" = new525 ]; then
+  (cd mederr525 && python3 score.py --a "$OUT/a.jsonl" --b1 "$OUT/b1.jsonl" --output "$OUT/report")
+else
+  python3 scripts/download_data.py --split "$SPLIT" &&
+  python3 -m evaluation.benchmark score --split "$SPLIT" --a "$OUT/a.jsonl" --b1 "$OUT/b1.jsonl" --output "$OUT/report"
+fi
+```
+
+评分请用新的报告目录。其他模型的输入格式、校验和评分说明见下文。
 
 ## 1. 读取两份题面
 

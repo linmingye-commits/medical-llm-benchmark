@@ -8,6 +8,8 @@ See [license status](LICENSE_STATUS.md) before reusing project code.
 
 ## Evaluate your own model
 
+[Constrained GPT Responses adapter](adapters/gpt_responses.py) · [Team instructions](docs/paired_quickstart_zh.md#gpt-统一调用). Use the same request format for MEDEC-MS and the 525-pair supplement. The adapter previews pending counts by default. Add `--execute` to enable paid requests.
+
 [Download the MEDEC-MS Paired inputs](data/MEDEC-MS-Paired/README.md) · 1,485 pairs across validation, test and train. [中文快速上手](docs/paired_quickstart_zh.md)
 
 Score one split at a time. Use `test` for 269 pairs, `train` for 960 or `validation` for 256. Supply your own predictions in the [submission format](docs/external_evaluation.md).

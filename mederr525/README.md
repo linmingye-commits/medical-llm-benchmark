@@ -15,6 +15,8 @@ python3 rebuild.py --prepare
 
 ### 已有模型脚本的组员优先沿用上一轮设置
 
+复用上一轮 GPT 约束输出设置时，按[统一调用说明](../docs/paired_quickstart_zh.md#gpt-统一调用)从仓库根目录运行，选择 `--split new525`。也可在本目录用下文的 `rebuild.py` 接口，指定 `--adapter ../adapters/gpt_responses.py --a constrained --b1 constrained`。两种入口的输出目录不同，单个批次请固定使用同一入口。
+
 可直接让原脚本读取上述两个文件，每行只发送 user 原文，保留 request_id。也可把原调用封装为本地 Python 文件中的函数 `generate(model, track, user, ids)`，返回二元组 `(raw_output, finish_reason)`。track 为 a 或 b1，ids 为当前题允许的整数编号。每次独立请求。脚本导入时不要启动旧批次。仅加载自己信任的代码。
 
 ```bash

@@ -207,3 +207,5 @@
 !/mederr525/manifest.json
 !/mederr525/MEDERR_LICENSE.txt
 !/mederr525/qwen_summary.csv
+!/adapters/gpt_responses.py
+!/tests/test_gpt_responses.py
