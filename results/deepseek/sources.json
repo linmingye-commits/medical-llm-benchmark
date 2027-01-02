@@ -1,0 +1,30 @@
+{
+  "base": "38221f2c9739fe112a348e46f97431041d7be9ba",
+  "validation": "0ff310c",
+  "validation_date": "2026-12-16",
+  "expansion_date": "2027-01-02",
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "model_versions": {
+    "deepseek-flash": "DeepSeek-V4.1-Flash-1214",
+    "deepseek-v4-pro": "DeepSeek-V4-Pro-0813"
+  },
+  "counts": {
+    "validation": 256,
+    "test": 269,
+    "train": 960
+  },
+  "requests_per_model": {
+    "validation": 1024,
+    "test": 1076,
+    "train": 3840
+  },
+  "manifest_sha256": "5d2080c6379bbb3b9b963e02a95d666070775ffa7527841ba41981bc4458c39f",
+  "pairs_sha256": "ee828e898fb56719cfd5820a62e04f9e1bd00c4f830a73c9dd189b339e822d1a",
+  "protocols": {
+    "a": "constrained",
+    "b1": "json_schema"
+  }
+}

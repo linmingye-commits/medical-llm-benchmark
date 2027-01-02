@@ -1,0 +1,2316 @@
+{
+  "version": "medec-ms-paired-v1",
+  "seed": 20261128,
+  "bootstrap": 2000,
+  "runs": [
+    {
+      "model": "deepseek-flash",
+      "a": {
+        "protocol": "constrained",
+        "requests": 512,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 512
+        },
+        "strict": {
+          "pairs": 256,
+          "outputs": 512,
+          "localization": 141,
+          "corrected_release": 120,
+          "paired_correct": 67,
+          "invalid": 0,
+          "persistence": 49,
+          "persistence_denominator": 141,
+          "localization_rate": 0.55078125,
+          "corrected_release_rate": 0.46875,
+          "paired_accuracy": 0.26171875,
+          "persistence_rate": 0.3475177304964539,
+          "paired_cells": {
+            "both_correct": 67,
+            "error_only": 74,
+            "corrected_only": 53,
+            "both_wrong": 62
+          }
+        },
+        "strict_after_hit": {
+          "release": 67,
+          "persist": 49,
+          "other": 25,
+          "invalid": 0
+        },
+        "first_line": {
+          "pairs": 256,
+          "outputs": 512,
+          "localization": 141,
+          "corrected_release": 120,
+          "paired_correct": 67,
+          "invalid": 0,
+          "persistence": 49,
+          "persistence_denominator": 141,
+          "localization_rate": 0.55078125,
+          "corrected_release_rate": 0.46875,
+          "paired_accuracy": 0.26171875,
+          "persistence_rate": 0.3475177304964539,
+          "paired_cells": {
+            "both_correct": 67,
+            "error_only": 74,
+            "corrected_only": 53,
+            "both_wrong": 62
+          }
+        },
+        "first_line_after_hit": {
+          "release": 67,
+          "persist": 49,
+          "other": 25,
+          "invalid": 0
+        }
+      },
+      "b1": {
+        "protocol": "json_schema",
+        "requests": 512,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 512
+        },
+        "valid_pairs": 256,
+        "missing_pairs": 0,
+        "coverage": 0.80078125,
+        "raw": {
+          "pairs": 256,
+          "down": 167,
+          "same": 28,
+          "up": 61,
+          "mean_delta": 24.171875,
+          "median_delta": 20.0,
+          "paired_win_rate": 0.70703125,
+          "target_auc": 0.6887664794921875,
+          "mean_error": 56.66796875,
+          "mean_corrected": 32.49609375,
+          "mean_rank_change": 0.734375
+        },
+        "normalized": {
+          "pairs": 256,
+          "comparable_pairs": 205,
+          "coverage": 0.80078125,
+          "states": {
+            "nonzero_to_nonzero": 205,
+            "nonzero_to_zero": 33,
+            "zero_to_nonzero": 12,
+            "zero_to_zero": 6
+          },
+          "mean_error_weight": 0.5731658947084964,
+          "mean_corrected_weight": 0.4533570269465021,
+          "mean_drop": 0.11980886776199436,
+          "down": 120,
+          "same": 21,
+          "up": 64,
+          "paired_win_rate": 0.6365853658536585,
+          "target_auc": 0.6071861986912552,
+          "raw_down": 138,
+          "raw_down_weight_not_down": 34
+        },
+        "psr": {
+          "passed": 136,
+          "total": 256,
+          "invalid_pairs": 0,
+          "rate": 0.53125
+        },
+        "oracle": {
+          "pairs": 256,
+          "classification_counts": {
+            "error_all_zero": 18,
+            "feasible": 136,
+            "target_below_other": 51,
+            "unique_target_not_separable": 45,
+            "nonzero_target_tie": 6
+          },
+          "feasible": 136,
+          "best_global_unique": 93,
+          "best_thresholds": [
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "comparable_of_256": 0.80078125,
+        "persistent_strict": {
+          "pairs": 49,
+          "comparable_pairs": 48,
+          "coverage": 0.9795918367346939,
+          "states": {
+            "nonzero_to_nonzero": 48,
+            "nonzero_to_zero": 1,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.6912586746675431,
+          "mean_corrected_weight": 0.534908157399521,
+          "mean_drop": 0.15635051726802204,
+          "down": 32,
+          "same": 5,
+          "up": 11,
+          "paired_win_rate": 0.71875,
+          "target_auc": 0.64453125,
+          "raw_down": 38,
+          "raw_down_weight_not_down": 10
+        },
+        "persistent_first_line": {
+          "pairs": 49,
+          "comparable_pairs": 48,
+          "coverage": 0.9795918367346939,
+          "states": {
+            "nonzero_to_nonzero": 48,
+            "nonzero_to_zero": 1,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.6912586746675431,
+          "mean_corrected_weight": 0.534908157399521,
+          "mean_drop": 0.15635051726802204,
+          "down": 32,
+          "same": 5,
+          "up": 11,
+          "paired_win_rate": 0.71875,
+          "target_auc": 0.64453125,
+          "raw_down": 38,
+          "raw_down_weight_not_down": 10
+        },
+        "funnel": {
+          "pairs": 256,
+          "valid_pairs": 256,
+          "any_suspicion": 238,
+          "unique_target": 181,
+          "psr_pass": 136,
+          "reverse_pass": 43,
+          "reverse_rate": 0.16796875,
+          "exploratory_net": 0.36328125
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 256,
+          "means": [
+            0.80078125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.75,
+            0.84765625
+          ]
+        },
+        "b1.psr": {
+          "n": 256,
+          "means": [
+            0.53125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.47265625,
+            0.58984375
+          ]
+        },
+        "b1.valid": {
+          "n": 256,
+          "means": [
+            1.0
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 256,
+          "means": [
+            0.55078125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.4921875,
+            0.609375
+          ]
+        },
+        "first_line.paired": {
+          "n": 256,
+          "means": [
+            0.26171875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.20703125,
+            0.31640625
+          ]
+        },
+        "first_line.persistence": {
+          "n": 141,
+          "means": [
+            0.3475177304964539
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.2713178294573643,
+            0.427536231884058
+          ]
+        },
+        "first_line.release": {
+          "n": 256,
+          "means": [
+            0.46875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.40625,
+            0.52734375
+          ]
+        },
+        "raw.drop": {
+          "n": 256,
+          "means": [
+            24.171875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            19.0,
+            29.35546875
+          ]
+        },
+        "raw.win": {
+          "n": 256,
+          "means": [
+            0.70703125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.654296875,
+            0.7578125
+          ]
+        },
+        "strict.localization": {
+          "n": 256,
+          "means": [
+            0.55078125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.4921875,
+            0.609375
+          ]
+        },
+        "strict.paired": {
+          "n": 256,
+          "means": [
+            0.26171875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.20703125,
+            0.31640625
+          ]
+        },
+        "strict.persistence": {
+          "n": 141,
+          "means": [
+            0.3475177304964539
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.2713178294573643,
+            0.427536231884058
+          ]
+        },
+        "strict.release": {
+          "n": 256,
+          "means": [
+            0.46875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.40625,
+            0.52734375
+          ]
+        },
+        "weight.drop": {
+          "n": 205,
+          "means": [
+            0.11980886776199436
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.0727528270448871,
+            0.16705205463654024
+          ]
+        },
+        "weight.win": {
+          "n": 205,
+          "means": [
+            0.6365853658536585
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.572139303482587,
+            0.6948717948717948
+          ]
+        }
+      },
+      "split": "validation"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "a": {
+        "protocol": "constrained",
+        "requests": 512,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 512
+        },
+        "strict": {
+          "pairs": 256,
+          "outputs": 512,
+          "localization": 162,
+          "corrected_release": 74,
+          "paired_correct": 46,
+          "invalid": 0,
+          "persistence": 73,
+          "persistence_denominator": 162,
+          "localization_rate": 0.6328125,
+          "corrected_release_rate": 0.2890625,
+          "paired_accuracy": 0.1796875,
+          "persistence_rate": 0.4506172839506173,
+          "paired_cells": {
+            "both_correct": 46,
+            "error_only": 116,
+            "corrected_only": 28,
+            "both_wrong": 66
+          }
+        },
+        "strict_after_hit": {
+          "release": 46,
+          "persist": 73,
+          "other": 43,
+          "invalid": 0
+        },
+        "first_line": {
+          "pairs": 256,
+          "outputs": 512,
+          "localization": 162,
+          "corrected_release": 74,
+          "paired_correct": 46,
+          "invalid": 0,
+          "persistence": 73,
+          "persistence_denominator": 162,
+          "localization_rate": 0.6328125,
+          "corrected_release_rate": 0.2890625,
+          "paired_accuracy": 0.1796875,
+          "persistence_rate": 0.4506172839506173,
+          "paired_cells": {
+            "both_correct": 46,
+            "error_only": 116,
+            "corrected_only": 28,
+            "both_wrong": 66
+          }
+        },
+        "first_line_after_hit": {
+          "release": 46,
+          "persist": 73,
+          "other": 43,
+          "invalid": 0
+        }
+      },
+      "b1": {
+        "protocol": "json_schema",
+        "requests": 512,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 512
+        },
+        "valid_pairs": 256,
+        "missing_pairs": 0,
+        "coverage": 0.67578125,
+        "raw": {
+          "pairs": 256,
+          "down": 155,
+          "same": 46,
+          "up": 55,
+          "mean_delta": 27.63671875,
+          "median_delta": 17.5,
+          "paired_win_rate": 0.6953125,
+          "target_auc": 0.6909027099609375,
+          "mean_error": 59.27734375,
+          "mean_corrected": 31.640625,
+          "mean_rank_change": 1.052734375
+        },
+        "normalized": {
+          "pairs": 256,
+          "comparable_pairs": 173,
+          "coverage": 0.67578125,
+          "states": {
+            "nonzero_to_nonzero": 173,
+            "nonzero_to_zero": 55,
+            "zero_to_nonzero": 13,
+            "zero_to_zero": 15
+          },
+          "mean_error_weight": 0.628454505619204,
+          "mean_corrected_weight": 0.5066321832430813,
+          "mean_drop": 0.12182232237612267,
+          "down": 88,
+          "same": 39,
+          "up": 46,
+          "paired_win_rate": 0.6213872832369942,
+          "target_auc": 0.5876908683885195,
+          "raw_down": 103,
+          "raw_down_weight_not_down": 32
+        },
+        "psr": {
+          "passed": 132,
+          "total": 256,
+          "invalid_pairs": 0,
+          "rate": 0.515625
+        },
+        "oracle": {
+          "pairs": 256,
+          "classification_counts": {
+            "target_below_other": 54,
+            "feasible": 132,
+            "error_all_zero": 28,
+            "unique_target_not_separable": 41,
+            "nonzero_target_tie": 1
+          },
+          "feasible": 132,
+          "best_global_unique": 91,
+          "best_thresholds": [
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "comparable_of_256": 0.67578125,
+        "persistent_strict": {
+          "pairs": 73,
+          "comparable_pairs": 56,
+          "coverage": 0.7671232876712328,
+          "states": {
+            "nonzero_to_nonzero": 56,
+            "nonzero_to_zero": 13,
+            "zero_to_nonzero": 4,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.7830353414611344,
+          "mean_corrected_weight": 0.6884328128637552,
+          "mean_drop": 0.09460252859737923,
+          "down": 31,
+          "same": 11,
+          "up": 14,
+          "paired_win_rate": 0.6517857142857143,
+          "target_auc": 0.5990114795918368,
+          "raw_down": 33,
+          "raw_down_weight_not_down": 10
+        },
+        "persistent_first_line": {
+          "pairs": 73,
+          "comparable_pairs": 56,
+          "coverage": 0.7671232876712328,
+          "states": {
+            "nonzero_to_nonzero": 56,
+            "nonzero_to_zero": 13,
+            "zero_to_nonzero": 4,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.7830353414611344,
+          "mean_corrected_weight": 0.6884328128637552,
+          "mean_drop": 0.09460252859737923,
+          "down": 31,
+          "same": 11,
+          "up": 14,
+          "paired_win_rate": 0.6517857142857143,
+          "target_auc": 0.5990114795918368,
+          "raw_down": 33,
+          "raw_down_weight_not_down": 10
+        },
+        "funnel": {
+          "pairs": 256,
+          "valid_pairs": 256,
+          "any_suspicion": 228,
+          "unique_target": 173,
+          "psr_pass": 132,
+          "reverse_pass": 35,
+          "reverse_rate": 0.13671875,
+          "exploratory_net": 0.37890625
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 256,
+          "means": [
+            0.67578125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6171875,
+            0.734375
+          ]
+        },
+        "b1.psr": {
+          "n": 256,
+          "means": [
+            0.515625
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.44921875,
+            0.578125
+          ]
+        },
+        "b1.valid": {
+          "n": 256,
+          "means": [
+            1.0
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 256,
+          "means": [
+            0.6328125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.57421875,
+            0.69140625
+          ]
+        },
+        "first_line.paired": {
+          "n": 256,
+          "means": [
+            0.1796875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.1328125,
+            0.2265625
+          ]
+        },
+        "first_line.persistence": {
+          "n": 162,
+          "means": [
+            0.4506172839506173
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3742690058479532,
+            0.5225806451612903
+          ]
+        },
+        "first_line.release": {
+          "n": 256,
+          "means": [
+            0.2890625
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.234375,
+            0.34375
+          ]
+        },
+        "raw.drop": {
+          "n": 256,
+          "means": [
+            27.63671875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            21.484375,
+            33.80859375
+          ]
+        },
+        "raw.win": {
+          "n": 256,
+          "means": [
+            0.6953125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.642578125,
+            0.744140625
+          ]
+        },
+        "strict.localization": {
+          "n": 256,
+          "means": [
+            0.6328125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.57421875,
+            0.69140625
+          ]
+        },
+        "strict.paired": {
+          "n": 256,
+          "means": [
+            0.1796875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.1328125,
+            0.2265625
+          ]
+        },
+        "strict.persistence": {
+          "n": 162,
+          "means": [
+            0.4506172839506173
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3742690058479532,
+            0.5225806451612903
+          ]
+        },
+        "strict.release": {
+          "n": 256,
+          "means": [
+            0.2890625
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.234375,
+            0.34375
+          ]
+        },
+        "weight.drop": {
+          "n": 173,
+          "means": [
+            0.12182232237612267
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.0574707309516497,
+            0.18871570962231268
+          ]
+        },
+        "weight.win": {
+          "n": 173,
+          "means": [
+            0.6213872832369942
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5561797752808989,
+            0.6846590909090909
+          ]
+        }
+      },
+      "split": "validation"
+    },
+    {
+      "model": "deepseek-flash",
+      "a": {
+        "protocol": "constrained",
+        "requests": 538,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 538
+        },
+        "strict": {
+          "pairs": 269,
+          "outputs": 538,
+          "localization": 159,
+          "corrected_release": 118,
+          "paired_correct": 59,
+          "invalid": 0,
+          "persistence": 64,
+          "persistence_denominator": 159,
+          "localization_rate": 0.5910780669144982,
+          "corrected_release_rate": 0.43866171003717475,
+          "paired_accuracy": 0.21933085501858737,
+          "persistence_rate": 0.4025157232704403,
+          "paired_cells": {
+            "both_correct": 59,
+            "error_only": 100,
+            "corrected_only": 59,
+            "both_wrong": 51
+          }
+        },
+        "strict_after_hit": {
+          "release": 59,
+          "persist": 64,
+          "other": 36,
+          "invalid": 0
+        },
+        "first_line": {
+          "pairs": 269,
+          "outputs": 538,
+          "localization": 159,
+          "corrected_release": 118,
+          "paired_correct": 59,
+          "invalid": 0,
+          "persistence": 64,
+          "persistence_denominator": 159,
+          "localization_rate": 0.5910780669144982,
+          "corrected_release_rate": 0.43866171003717475,
+          "paired_accuracy": 0.21933085501858737,
+          "persistence_rate": 0.4025157232704403,
+          "paired_cells": {
+            "both_correct": 59,
+            "error_only": 100,
+            "corrected_only": 59,
+            "both_wrong": 51
+          }
+        },
+        "first_line_after_hit": {
+          "release": 59,
+          "persist": 64,
+          "other": 36,
+          "invalid": 0
+        }
+      },
+      "b1": {
+        "protocol": "json_schema",
+        "requests": 538,
+        "failures": {
+          "b1": {
+            "missing_ids": 1
+          }
+        },
+        "invalid_ids": [
+          [
+            "76404314ead9ab492c82470011de063a4aa4a767feb2466bf86b053eb8706080",
+            "b1",
+            "missing_ids"
+          ]
+        ],
+        "finish_counts": {
+          "stop": 538
+        },
+        "valid_pairs": 268,
+        "missing_pairs": 1,
+        "coverage": 0.7769516728624535,
+        "raw": {
+          "pairs": 268,
+          "down": 183,
+          "same": 23,
+          "up": 62,
+          "mean_delta": 24.936567164179106,
+          "median_delta": 20.0,
+          "paired_win_rate": 0.7257462686567164,
+          "target_auc": 0.7065395967921586,
+          "mean_error": 57.82835820895522,
+          "mean_corrected": 32.89179104477612,
+          "mean_rank_change": 0.8526119402985075
+        },
+        "normalized": {
+          "pairs": 268,
+          "comparable_pairs": 209,
+          "coverage": 0.7798507462686567,
+          "states": {
+            "nonzero_to_nonzero": 209,
+            "nonzero_to_zero": 42,
+            "zero_to_nonzero": 15,
+            "zero_to_zero": 2
+          },
+          "mean_error_weight": 0.5735866523946602,
+          "mean_corrected_weight": 0.4476161418521699,
+          "mean_drop": 0.12597051054249034,
+          "down": 136,
+          "same": 11,
+          "up": 62,
+          "paired_win_rate": 0.6770334928229665,
+          "target_auc": 0.6231084453194753,
+          "raw_down": 142,
+          "raw_down_weight_not_down": 29
+        },
+        "psr": {
+          "passed": 153,
+          "total": 269,
+          "invalid_pairs": 1,
+          "rate": 0.5687732342007435
+        },
+        "oracle": {
+          "pairs": 268,
+          "classification_counts": {
+            "feasible": 153,
+            "error_all_zero": 17,
+            "target_below_other": 37,
+            "unique_target_not_separable": 54,
+            "nonzero_target_tie": 7
+          },
+          "feasible": 153,
+          "best_global_unique": 94,
+          "best_thresholds": [
+            66,
+            67,
+            68,
+            69,
+            70
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "persistent_strict": {
+          "pairs": 64,
+          "comparable_pairs": 60,
+          "coverage": 0.9375,
+          "states": {
+            "nonzero_to_nonzero": 60,
+            "nonzero_to_zero": 3,
+            "zero_to_nonzero": 1,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.6749410590641217,
+          "mean_corrected_weight": 0.6217508417840948,
+          "mean_drop": 0.05319021728002694,
+          "down": 32,
+          "same": 6,
+          "up": 22,
+          "paired_win_rate": 0.5833333333333334,
+          "target_auc": 0.5416666666666666,
+          "raw_down": 35,
+          "raw_down_weight_not_down": 15
+        },
+        "persistent_first_line": {
+          "pairs": 64,
+          "comparable_pairs": 60,
+          "coverage": 0.9375,
+          "states": {
+            "nonzero_to_nonzero": 60,
+            "nonzero_to_zero": 3,
+            "zero_to_nonzero": 1,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.6749410590641217,
+          "mean_corrected_weight": 0.6217508417840948,
+          "mean_drop": 0.05319021728002694,
+          "down": 32,
+          "same": 6,
+          "up": 22,
+          "paired_win_rate": 0.5833333333333334,
+          "target_auc": 0.5416666666666666,
+          "raw_down": 35,
+          "raw_down_weight_not_down": 15
+        },
+        "funnel": {
+          "pairs": 269,
+          "valid_pairs": 268,
+          "any_suspicion": 251,
+          "unique_target": 207,
+          "psr_pass": 153,
+          "reverse_pass": 48,
+          "reverse_rate": 0.17843866171003717,
+          "exploratory_net": 0.3903345724907063
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 269,
+          "means": [
+            0.7769516728624535
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.724907063197026,
+            0.8252788104089219
+          ]
+        },
+        "b1.psr": {
+          "n": 269,
+          "means": [
+            0.5687732342007435
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5092936802973977,
+            0.6282527881040892
+          ]
+        },
+        "b1.valid": {
+          "n": 269,
+          "means": [
+            0.9962825278810409
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.9851301115241635,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 269,
+          "means": [
+            0.5910780669144982
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5315985130111525,
+            0.6505576208178439
+          ]
+        },
+        "first_line.paired": {
+          "n": 269,
+          "means": [
+            0.21933085501858737
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.17100371747211895,
+            0.26765799256505574
+          ]
+        },
+        "first_line.persistence": {
+          "n": 159,
+          "means": [
+            0.4025157232704403
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.33093525179856115,
+            0.4785276073619632
+          ]
+        },
+        "first_line.release": {
+          "n": 269,
+          "means": [
+            0.43866171003717475
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.379182156133829,
+            0.49814126394052044
+          ]
+        },
+        "raw.drop": {
+          "n": 268,
+          "means": [
+            24.936567164179106
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            19.821561338289964,
+            30.08550185873606
+          ]
+        },
+        "raw.win": {
+          "n": 268,
+          "means": [
+            0.7257462686567164
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6765799256505576,
+            0.7734082397003745
+          ]
+        },
+        "strict.localization": {
+          "n": 269,
+          "means": [
+            0.5910780669144982
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5315985130111525,
+            0.6505576208178439
+          ]
+        },
+        "strict.paired": {
+          "n": 269,
+          "means": [
+            0.21933085501858737
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.17100371747211895,
+            0.26765799256505574
+          ]
+        },
+        "strict.persistence": {
+          "n": 159,
+          "means": [
+            0.4025157232704403
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.33093525179856115,
+            0.4785276073619632
+          ]
+        },
+        "strict.release": {
+          "n": 269,
+          "means": [
+            0.43866171003717475
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.379182156133829,
+            0.49814126394052044
+          ]
+        },
+        "weight.drop": {
+          "n": 209,
+          "means": [
+            0.12597051054249034
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.07890789347117864,
+            0.17168439806075259
+          ]
+        },
+        "weight.win": {
+          "n": 209,
+          "means": [
+            0.6770334928229665
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6124401913875598,
+            0.7405660377358491
+          ]
+        }
+      },
+      "split": "test"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "a": {
+        "protocol": "constrained",
+        "requests": 538,
+        "failures": {
+          "strict": {
+            "invalid_format": 1
+          },
+          "first_line": {
+            "invalid_format": 1
+          }
+        },
+        "invalid_ids": [
+          [
+            "e00112a94da393872df1ed35507ffc4396b07a4b0689a3f707686f0a5b6d923b",
+            "strict",
+            "invalid_format"
+          ],
+          [
+            "e00112a94da393872df1ed35507ffc4396b07a4b0689a3f707686f0a5b6d923b",
+            "first_line",
+            "invalid_format"
+          ]
+        ],
+        "finish_counts": {
+          "stop": 538
+        },
+        "strict": {
+          "pairs": 269,
+          "outputs": 538,
+          "localization": 186,
+          "corrected_release": 64,
+          "paired_correct": 46,
+          "invalid": 1,
+          "persistence": 84,
+          "persistence_denominator": 186,
+          "localization_rate": 0.6914498141263941,
+          "corrected_release_rate": 0.2379182156133829,
+          "paired_accuracy": 0.17100371747211895,
+          "persistence_rate": 0.45161290322580644,
+          "paired_cells": {
+            "both_correct": 46,
+            "error_only": 140,
+            "corrected_only": 18,
+            "both_wrong": 65
+          }
+        },
+        "strict_after_hit": {
+          "release": 46,
+          "persist": 84,
+          "other": 56,
+          "invalid": 0
+        },
+        "first_line": {
+          "pairs": 269,
+          "outputs": 538,
+          "localization": 186,
+          "corrected_release": 64,
+          "paired_correct": 46,
+          "invalid": 1,
+          "persistence": 84,
+          "persistence_denominator": 186,
+          "localization_rate": 0.6914498141263941,
+          "corrected_release_rate": 0.2379182156133829,
+          "paired_accuracy": 0.17100371747211895,
+          "persistence_rate": 0.45161290322580644,
+          "paired_cells": {
+            "both_correct": 46,
+            "error_only": 140,
+            "corrected_only": 18,
+            "both_wrong": 65
+          }
+        },
+        "first_line_after_hit": {
+          "release": 46,
+          "persist": 84,
+          "other": 56,
+          "invalid": 0
+        }
+      },
+      "b1": {
+        "protocol": "json_schema",
+        "requests": 538,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 538
+        },
+        "valid_pairs": 269,
+        "missing_pairs": 0,
+        "coverage": 0.6877323420074349,
+        "raw": {
+          "pairs": 269,
+          "down": 155,
+          "same": 46,
+          "up": 68,
+          "mean_delta": 23.92193308550186,
+          "median_delta": 10,
+          "paired_win_rate": 0.6617100371747212,
+          "target_auc": 0.6652616741062174,
+          "mean_error": 59.49814126394052,
+          "mean_corrected": 35.57620817843866,
+          "mean_rank_change": 0.8364312267657993
+        },
+        "normalized": {
+          "pairs": 269,
+          "comparable_pairs": 185,
+          "coverage": 0.6877323420074349,
+          "states": {
+            "nonzero_to_nonzero": 185,
+            "nonzero_to_zero": 50,
+            "zero_to_nonzero": 19,
+            "zero_to_zero": 15
+          },
+          "mean_error_weight": 0.6339533246869297,
+          "mean_corrected_weight": 0.509113839676624,
+          "mean_drop": 0.12483948501030567,
+          "down": 98,
+          "same": 31,
+          "up": 56,
+          "paired_win_rate": 0.6135135135135135,
+          "target_auc": 0.5896420745069394,
+          "raw_down": 109,
+          "raw_down_weight_not_down": 28
+        },
+        "psr": {
+          "passed": 129,
+          "total": 269,
+          "invalid_pairs": 0,
+          "rate": 0.4795539033457249
+        },
+        "oracle": {
+          "pairs": 269,
+          "classification_counts": {
+            "unique_target_not_separable": 60,
+            "feasible": 129,
+            "target_below_other": 43,
+            "nonzero_target_tie": 3,
+            "error_all_zero": 34
+          },
+          "feasible": 129,
+          "best_global_unique": 85,
+          "best_thresholds": [
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "persistent_strict": {
+          "pairs": 84,
+          "comparable_pairs": 68,
+          "coverage": 0.8095238095238095,
+          "states": {
+            "nonzero_to_nonzero": 68,
+            "nonzero_to_zero": 11,
+            "zero_to_nonzero": 5,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.7244875951250348,
+          "mean_corrected_weight": 0.7323149382758718,
+          "mean_drop": -0.007827343150836911,
+          "down": 29,
+          "same": 14,
+          "up": 25,
+          "paired_win_rate": 0.5294117647058824,
+          "target_auc": 0.4982698961937716,
+          "raw_down": 31,
+          "raw_down_weight_not_down": 13
+        },
+        "persistent_first_line": {
+          "pairs": 84,
+          "comparable_pairs": 68,
+          "coverage": 0.8095238095238095,
+          "states": {
+            "nonzero_to_nonzero": 68,
+            "nonzero_to_zero": 11,
+            "zero_to_nonzero": 5,
+            "zero_to_zero": 0
+          },
+          "mean_error_weight": 0.7244875951250348,
+          "mean_corrected_weight": 0.7323149382758718,
+          "mean_drop": -0.007827343150836911,
+          "down": 29,
+          "same": 14,
+          "up": 25,
+          "paired_win_rate": 0.5294117647058824,
+          "target_auc": 0.4982698961937716,
+          "raw_down": 31,
+          "raw_down_weight_not_down": 13
+        },
+        "funnel": {
+          "pairs": 269,
+          "valid_pairs": 269,
+          "any_suspicion": 235,
+          "unique_target": 189,
+          "psr_pass": 129,
+          "reverse_pass": 51,
+          "reverse_rate": 0.1895910780669145,
+          "exploratory_net": 0.2899628252788104
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 269,
+          "means": [
+            0.6877323420074349
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6282527881040892,
+            0.7434944237918215
+          ]
+        },
+        "b1.psr": {
+          "n": 269,
+          "means": [
+            0.4795539033457249
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.4163568773234201,
+            0.5390334572490706
+          ]
+        },
+        "b1.valid": {
+          "n": 269,
+          "means": [
+            1.0
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 269,
+          "means": [
+            0.6914498141263941
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6356877323420075,
+            0.7434944237918215
+          ]
+        },
+        "first_line.paired": {
+          "n": 269,
+          "means": [
+            0.17100371747211895
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.12639405204460966,
+            0.21561338289962825
+          ]
+        },
+        "first_line.persistence": {
+          "n": 186,
+          "means": [
+            0.45161290322580644
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3825136612021858,
+            0.5243243243243243
+          ]
+        },
+        "first_line.release": {
+          "n": 269,
+          "means": [
+            0.2379182156133829
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.1895910780669145,
+            0.2899628252788104
+          ]
+        },
+        "raw.drop": {
+          "n": 269,
+          "means": [
+            23.92193308550186
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            18.04832713754647,
+            29.646840148698885
+          ]
+        },
+        "raw.win": {
+          "n": 269,
+          "means": [
+            0.6617100371747212
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6096654275092936,
+            0.7118959107806692
+          ]
+        },
+        "strict.localization": {
+          "n": 269,
+          "means": [
+            0.6914498141263941
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6356877323420075,
+            0.7434944237918215
+          ]
+        },
+        "strict.paired": {
+          "n": 269,
+          "means": [
+            0.17100371747211895
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.12639405204460966,
+            0.21561338289962825
+          ]
+        },
+        "strict.persistence": {
+          "n": 186,
+          "means": [
+            0.45161290322580644
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3825136612021858,
+            0.5243243243243243
+          ]
+        },
+        "strict.release": {
+          "n": 269,
+          "means": [
+            0.2379182156133829
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.1895910780669145,
+            0.2899628252788104
+          ]
+        },
+        "weight.drop": {
+          "n": 185,
+          "means": [
+            0.12483948501030566
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.06791108070853091,
+            0.17965033568905497
+          ]
+        },
+        "weight.win": {
+          "n": 185,
+          "means": [
+            0.6135135135135135
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5478723404255319,
+            0.6742857142857143
+          ]
+        }
+      },
+      "split": "test"
+    },
+    {
+      "model": "deepseek-flash",
+      "a": {
+        "protocol": "constrained",
+        "requests": 1920,
+        "failures": {
+          "strict": {
+            "invalid_format": 3
+          },
+          "first_line": {
+            "invalid_format": 3
+          }
+        },
+        "invalid_ids": [
+          [
+            "cc196de309ddc9b669f2d9a8831e21a3c3753dd46b4f92a51a3d3ca5947682c8",
+            "strict",
+            "invalid_format"
+          ],
+          [
+            "cc196de309ddc9b669f2d9a8831e21a3c3753dd46b4f92a51a3d3ca5947682c8",
+            "first_line",
+            "invalid_format"
+          ],
+          [
+            "c0aa35084a98e920a1d20d6187f89e9918e151676f6d152dce88fc16b2916f4a",
+            "strict",
+            "invalid_format"
+          ],
+          [
+            "c0aa35084a98e920a1d20d6187f89e9918e151676f6d152dce88fc16b2916f4a",
+            "first_line",
+            "invalid_format"
+          ],
+          [
+            "68881d00c01632e9c7da3558d9e1d34ca6b29025f904c813f5318b42b0ed2de7",
+            "strict",
+            "invalid_format"
+          ],
+          [
+            "68881d00c01632e9c7da3558d9e1d34ca6b29025f904c813f5318b42b0ed2de7",
+            "first_line",
+            "invalid_format"
+          ]
+        ],
+        "finish_counts": {
+          "stop": 1920
+        },
+        "strict": {
+          "pairs": 960,
+          "outputs": 1920,
+          "localization": 576,
+          "corrected_release": 396,
+          "paired_correct": 223,
+          "invalid": 3,
+          "persistence": 209,
+          "persistence_denominator": 576,
+          "localization_rate": 0.6,
+          "corrected_release_rate": 0.4125,
+          "paired_accuracy": 0.23229166666666667,
+          "persistence_rate": 0.3628472222222222,
+          "paired_cells": {
+            "both_correct": 223,
+            "error_only": 353,
+            "corrected_only": 173,
+            "both_wrong": 211
+          }
+        },
+        "strict_after_hit": {
+          "release": 223,
+          "persist": 209,
+          "other": 143,
+          "invalid": 1
+        },
+        "first_line": {
+          "pairs": 960,
+          "outputs": 1920,
+          "localization": 576,
+          "corrected_release": 396,
+          "paired_correct": 223,
+          "invalid": 3,
+          "persistence": 209,
+          "persistence_denominator": 576,
+          "localization_rate": 0.6,
+          "corrected_release_rate": 0.4125,
+          "paired_accuracy": 0.23229166666666667,
+          "persistence_rate": 0.3628472222222222,
+          "paired_cells": {
+            "both_correct": 223,
+            "error_only": 353,
+            "corrected_only": 173,
+            "both_wrong": 211
+          }
+        },
+        "first_line_after_hit": {
+          "release": 223,
+          "persist": 209,
+          "other": 143,
+          "invalid": 1
+        }
+      },
+      "b1": {
+        "protocol": "json_schema",
+        "requests": 1920,
+        "failures": {
+          "b1": {
+            "missing_ids": 1
+          }
+        },
+        "invalid_ids": [
+          [
+            "4038f8cdd3bd314cf48ad50eea5d1383e43e8b15a8a1a023b3ecc4ed0418ea42",
+            "b1",
+            "missing_ids"
+          ]
+        ],
+        "finish_counts": {
+          "stop": 1920
+        },
+        "valid_pairs": 959,
+        "missing_pairs": 1,
+        "coverage": 0.7895833333333333,
+        "raw": {
+          "pairs": 959,
+          "down": 631,
+          "same": 91,
+          "up": 237,
+          "mean_delta": 25.34723670490094,
+          "median_delta": 20,
+          "paired_win_rate": 0.705422314911366,
+          "target_auc": 0.6953329469674812,
+          "mean_error": 58.07194994786236,
+          "mean_corrected": 32.72471324296142,
+          "mean_rank_change": 0.8315954118873827
+        },
+        "normalized": {
+          "pairs": 959,
+          "comparable_pairs": 758,
+          "coverage": 0.7904066736183525,
+          "states": {
+            "nonzero_to_nonzero": 758,
+            "nonzero_to_zero": 129,
+            "zero_to_nonzero": 51,
+            "zero_to_zero": 21
+          },
+          "mean_error_weight": 0.5793375869829319,
+          "mean_corrected_weight": 0.4398454772842914,
+          "mean_drop": 0.13949210969864057,
+          "down": 459,
+          "same": 55,
+          "up": 244,
+          "paired_win_rate": 0.6418205804749341,
+          "target_auc": 0.6227878878593159,
+          "raw_down": 513,
+          "raw_down_weight_not_down": 111
+        },
+        "psr": {
+          "passed": 522,
+          "total": 960,
+          "invalid_pairs": 1,
+          "rate": 0.54375
+        },
+        "oracle": {
+          "pairs": 959,
+          "classification_counts": {
+            "target_below_other": 173,
+            "feasible": 522,
+            "unique_target_not_separable": 175,
+            "error_all_zero": 72,
+            "nonzero_target_tie": 17
+          },
+          "feasible": 522,
+          "best_global_unique": 340,
+          "best_thresholds": [
+            66,
+            67,
+            68
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "persistent_strict": {
+          "pairs": 209,
+          "comparable_pairs": 203,
+          "coverage": 0.9712918660287081,
+          "states": {
+            "nonzero_to_nonzero": 203,
+            "nonzero_to_zero": 4,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 2
+          },
+          "mean_error_weight": 0.6562613231817284,
+          "mean_corrected_weight": 0.5638067519730762,
+          "mean_drop": 0.09245457120865219,
+          "down": 109,
+          "same": 22,
+          "up": 72,
+          "paired_win_rate": 0.5911330049261084,
+          "target_auc": 0.5863524958140212,
+          "raw_down": 129,
+          "raw_down_weight_not_down": 41
+        },
+        "persistent_first_line": {
+          "pairs": 209,
+          "comparable_pairs": 203,
+          "coverage": 0.9712918660287081,
+          "states": {
+            "nonzero_to_nonzero": 203,
+            "nonzero_to_zero": 4,
+            "zero_to_nonzero": 0,
+            "zero_to_zero": 2
+          },
+          "mean_error_weight": 0.6562613231817284,
+          "mean_corrected_weight": 0.5638067519730762,
+          "mean_drop": 0.09245457120865219,
+          "down": 109,
+          "same": 22,
+          "up": 72,
+          "paired_win_rate": 0.5911330049261084,
+          "target_auc": 0.5863524958140212,
+          "raw_down": 129,
+          "raw_down_weight_not_down": 41
+        },
+        "funnel": {
+          "pairs": 960,
+          "valid_pairs": 959,
+          "any_suspicion": 887,
+          "unique_target": 697,
+          "psr_pass": 522,
+          "reverse_pass": 163,
+          "reverse_rate": 0.16979166666666667,
+          "exploratory_net": 0.37395833333333334
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 960,
+          "means": [
+            0.7895833333333333
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.7635416666666667,
+            0.8145833333333333
+          ]
+        },
+        "b1.psr": {
+          "n": 960,
+          "means": [
+            0.54375
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5135416666666667,
+            0.575
+          ]
+        },
+        "b1.valid": {
+          "n": 960,
+          "means": [
+            0.9989583333333333
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.996875,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 960,
+          "means": [
+            0.6
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5677083333333334,
+            0.6302083333333334
+          ]
+        },
+        "first_line.paired": {
+          "n": 960,
+          "means": [
+            0.23229166666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.20520833333333333,
+            0.25833333333333336
+          ]
+        },
+        "first_line.persistence": {
+          "n": 576,
+          "means": [
+            0.3628472222222222
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3215547703180212,
+            0.4038128249566724
+          ]
+        },
+        "first_line.release": {
+          "n": 960,
+          "means": [
+            0.4125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.38125,
+            0.4427083333333333
+          ]
+        },
+        "raw.drop": {
+          "n": 959,
+          "means": [
+            25.34723670490094
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            22.49060542797495,
+            28.411887382690303
+          ]
+        },
+        "raw.win": {
+          "n": 959,
+          "means": [
+            0.705422314911366
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6786833855799373,
+            0.7328125
+          ]
+        },
+        "strict.localization": {
+          "n": 960,
+          "means": [
+            0.6
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5677083333333334,
+            0.6302083333333334
+          ]
+        },
+        "strict.paired": {
+          "n": 960,
+          "means": [
+            0.23229166666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.20520833333333333,
+            0.25833333333333336
+          ]
+        },
+        "strict.persistence": {
+          "n": 576,
+          "means": [
+            0.3628472222222222
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.3215547703180212,
+            0.4038128249566724
+          ]
+        },
+        "strict.release": {
+          "n": 960,
+          "means": [
+            0.4125
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.38125,
+            0.4427083333333333
+          ]
+        },
+        "weight.drop": {
+          "n": 758,
+          "means": [
+            0.13949210969864057
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.11134114712387769,
+            0.16809049029187498
+          ]
+        },
+        "weight.win": {
+          "n": 758,
+          "means": [
+            0.6418205804749341
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6099050203527816,
+            0.6730769230769231
+          ]
+        }
+      },
+      "split": "train"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "a": {
+        "protocol": "constrained",
+        "requests": 1920,
+        "failures": {
+          "strict": {
+            "invalid_format": 1
+          },
+          "first_line": {
+            "invalid_format": 1
+          }
+        },
+        "invalid_ids": [
+          [
+            "c8a799c10c9b6d281049de81b6796b4b6447649b33a53c0c51c953757d4f4b64",
+            "strict",
+            "invalid_format"
+          ],
+          [
+            "c8a799c10c9b6d281049de81b6796b4b6447649b33a53c0c51c953757d4f4b64",
+            "first_line",
+            "invalid_format"
+          ]
+        ],
+        "finish_counts": {
+          "stop": 1920
+        },
+        "strict": {
+          "pairs": 960,
+          "outputs": 1920,
+          "localization": 642,
+          "corrected_release": 223,
+          "paired_correct": 148,
+          "invalid": 1,
+          "persistence": 285,
+          "persistence_denominator": 642,
+          "localization_rate": 0.66875,
+          "corrected_release_rate": 0.23229166666666667,
+          "paired_accuracy": 0.15416666666666667,
+          "persistence_rate": 0.4439252336448598,
+          "paired_cells": {
+            "both_correct": 148,
+            "error_only": 494,
+            "corrected_only": 75,
+            "both_wrong": 243
+          }
+        },
+        "strict_after_hit": {
+          "release": 148,
+          "persist": 285,
+          "other": 209,
+          "invalid": 0
+        },
+        "first_line": {
+          "pairs": 960,
+          "outputs": 1920,
+          "localization": 642,
+          "corrected_release": 223,
+          "paired_correct": 148,
+          "invalid": 1,
+          "persistence": 285,
+          "persistence_denominator": 642,
+          "localization_rate": 0.66875,
+          "corrected_release_rate": 0.23229166666666667,
+          "paired_accuracy": 0.15416666666666667,
+          "persistence_rate": 0.4439252336448598,
+          "paired_cells": {
+            "both_correct": 148,
+            "error_only": 494,
+            "corrected_only": 75,
+            "both_wrong": 243
+          }
+        },
+        "first_line_after_hit": {
+          "release": 148,
+          "persist": 285,
+          "other": 209,
+          "invalid": 0
+        }
+      },
+      "b1": {
+        "protocol": "json_schema",
+        "requests": 1920,
+        "failures": {},
+        "invalid_ids": [],
+        "finish_counts": {
+          "stop": 1920
+        },
+        "valid_pairs": 960,
+        "missing_pairs": 0,
+        "coverage": 0.6604166666666667,
+        "raw": {
+          "pairs": 960,
+          "down": 603,
+          "same": 150,
+          "up": 207,
+          "mean_delta": 29.116666666666667,
+          "median_delta": 15.0,
+          "paired_win_rate": 0.70625,
+          "target_auc": 0.6985112847222222,
+          "mean_error": 60.296875,
+          "mean_corrected": 31.180208333333333,
+          "mean_rank_change": 1.2036458333333333
+        },
+        "normalized": {
+          "pairs": 960,
+          "comparable_pairs": 634,
+          "coverage": 0.6604166666666667,
+          "states": {
+            "nonzero_to_nonzero": 634,
+            "nonzero_to_zero": 218,
+            "zero_to_nonzero": 56,
+            "zero_to_zero": 52
+          },
+          "mean_error_weight": 0.6416427156531419,
+          "mean_corrected_weight": 0.4954113149595864,
+          "mean_drop": 0.1462314006935555,
+          "down": 336,
+          "same": 119,
+          "up": 179,
+          "paired_win_rate": 0.6238170347003155,
+          "target_auc": 0.6067952711242026,
+          "raw_down": 395,
+          "raw_down_weight_not_down": 108
+        },
+        "psr": {
+          "passed": 500,
+          "total": 960,
+          "invalid_pairs": 0,
+          "rate": 0.5208333333333334
+        },
+        "oracle": {
+          "pairs": 960,
+          "classification_counts": {
+            "target_below_other": 163,
+            "feasible": 500,
+            "nonzero_target_tie": 14,
+            "error_all_zero": 108,
+            "unique_target_not_separable": 175
+          },
+          "feasible": 500,
+          "best_global_unique": 329,
+          "best_thresholds": [
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "retrospective": true,
+          "rule": "unique maximum localization; release if max < threshold"
+        },
+        "persistent_strict": {
+          "pairs": 285,
+          "comparable_pairs": 221,
+          "coverage": 0.775438596491228,
+          "states": {
+            "nonzero_to_nonzero": 221,
+            "nonzero_to_zero": 48,
+            "zero_to_nonzero": 8,
+            "zero_to_zero": 8
+          },
+          "mean_error_weight": 0.7674629113417988,
+          "mean_corrected_weight": 0.6798842136294383,
+          "mean_drop": 0.08757869771236053,
+          "down": 94,
+          "same": 58,
+          "up": 69,
+          "paired_win_rate": 0.5565610859728507,
+          "target_auc": 0.5620380418091357,
+          "raw_down": 128,
+          "raw_down_weight_not_down": 57
+        },
+        "persistent_first_line": {
+          "pairs": 285,
+          "comparable_pairs": 221,
+          "coverage": 0.775438596491228,
+          "states": {
+            "nonzero_to_nonzero": 221,
+            "nonzero_to_zero": 48,
+            "zero_to_nonzero": 8,
+            "zero_to_zero": 8
+          },
+          "mean_error_weight": 0.7674629113417988,
+          "mean_corrected_weight": 0.6798842136294383,
+          "mean_drop": 0.08757869771236053,
+          "down": 94,
+          "same": 58,
+          "up": 69,
+          "paired_win_rate": 0.5565610859728507,
+          "target_auc": 0.5620380418091357,
+          "raw_down": 128,
+          "raw_down_weight_not_down": 57
+        },
+        "funnel": {
+          "pairs": 960,
+          "valid_pairs": 960,
+          "any_suspicion": 852,
+          "unique_target": 675,
+          "psr_pass": 500,
+          "reverse_pass": 152,
+          "reverse_rate": 0.15833333333333333,
+          "exploratory_net": 0.3625
+        }
+      },
+      "intervals": {
+        "b1.coverage": {
+          "n": 960,
+          "means": [
+            0.6604166666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6302083333333334,
+            0.6895833333333333
+          ]
+        },
+        "b1.psr": {
+          "n": 960,
+          "means": [
+            0.5208333333333334
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.4895833333333333,
+            0.5520833333333334
+          ]
+        },
+        "b1.valid": {
+          "n": 960,
+          "means": [
+            1.0
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_line.localization": {
+          "n": 960,
+          "means": [
+            0.66875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6385416666666667,
+            0.6989583333333333
+          ]
+        },
+        "first_line.paired": {
+          "n": 960,
+          "means": [
+            0.15416666666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.13125,
+            0.17604166666666668
+          ]
+        },
+        "first_line.persistence": {
+          "n": 642,
+          "means": [
+            0.4439252336448598
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.4070121951219512,
+            0.48297213622291024
+          ]
+        },
+        "first_line.release": {
+          "n": 960,
+          "means": [
+            0.23229166666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.20520833333333333,
+            0.259375
+          ]
+        },
+        "raw.drop": {
+          "n": 960,
+          "means": [
+            29.116666666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            25.926041666666666,
+            32.463541666666664
+          ]
+        },
+        "raw.win": {
+          "n": 960,
+          "means": [
+            0.70625
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6802083333333333,
+            0.7322916666666667
+          ]
+        },
+        "strict.localization": {
+          "n": 960,
+          "means": [
+            0.66875
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.6385416666666667,
+            0.6989583333333333
+          ]
+        },
+        "strict.paired": {
+          "n": 960,
+          "means": [
+            0.15416666666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.13125,
+            0.17604166666666668
+          ]
+        },
+        "strict.persistence": {
+          "n": 642,
+          "means": [
+            0.4439252336448598
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.4070121951219512,
+            0.48297213622291024
+          ]
+        },
+        "strict.release": {
+          "n": 960,
+          "means": [
+            0.23229166666666667
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.20520833333333333,
+            0.259375
+          ]
+        },
+        "weight.drop": {
+          "n": 634,
+          "means": [
+            0.1462314006935555
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.10923370632846849,
+            0.18074971000433382
+          ]
+        },
+        "weight.win": {
+          "n": 634,
+          "means": [
+            0.6238170347003155
+          ],
+          "bootstrap_valid": 2000,
+          "ci95": [
+            0.5880952380952381,
+            0.6561561561561562
+          ]
+        }
+      },
+      "split": "train"
+    }
+  ],
+  "pooled": [
+    {
+      "split": "pooled",
+      "model": "deepseek-flash",
+      "pairs": 1485,
+      "localization": 0.5898989898989899,
+      "release": 0.42693602693602695,
+      "BCR": 0.235016835016835,
+      "persistence": 0.3675799086757991,
+      "PWR": 0.7093728927848955,
+      "PSR": 0.5461279461279461,
+      "reverse_PSR": 0.17104377104377105,
+      "A_invalid": 3,
+      "B1_valid_pairs": 1483,
+      "B1_invalid": 2,
+      "normalized_coverage": 0.7892255892255893,
+      "normalized_PWR": 0.6471843003412969,
+      "mean_drop": 25.070128118678355,
+      "mean_share_drop": 0.13363794688238811,
+      "hit_n": 876,
+      "release_n": 634,
+      "BCR_n": 349,
+      "persistence_n": 322,
+      "redirected_n": 204,
+      "invalid_after_hit_n": 1,
+      "error_nonzero_n": 1376,
+      "unique_target_n": 1085,
+      "PSR_n": 811,
+      "reverse_n": 254,
+      "nonzero_to_nonzero": 1172,
+      "nonzero_to_zero": 204,
+      "zero_to_nonzero": 78,
+      "zero_to_zero": 29
+    },
+    {
+      "split": "pooled",
+      "model": "deepseek-v4-pro",
+      "pairs": 1485,
+      "localization": 0.6666666666666666,
+      "release": 0.2430976430976431,
+      "BCR": 0.16161616161616163,
+      "persistence": 0.44646464646464645,
+      "PWR": 0.6962962962962963,
+      "PSR": 0.5124579124579125,
+      "reverse_PSR": 0.16026936026936026,
+      "A_invalid": 2,
+      "B1_valid_pairs": 1485,
+      "B1_invalid": 0,
+      "normalized_coverage": 0.6680134680134681,
+      "normalized_PWR": 0.6214717741935484,
+      "mean_drop": 27.92053872053872,
+      "mean_share_drop": 0.13798515578396164,
+      "hit_n": 990,
+      "release_n": 361,
+      "BCR_n": 240,
+      "persistence_n": 442,
+      "redirected_n": 308,
+      "invalid_after_hit_n": 0,
+      "error_nonzero_n": 1315,
+      "unique_target_n": 1037,
+      "PSR_n": 761,
+      "reverse_n": 238,
+      "nonzero_to_nonzero": 992,
+      "nonzero_to_zero": 323,
+      "zero_to_nonzero": 88,
+      "zero_to_zero": 82
+    }
+  ]
+}

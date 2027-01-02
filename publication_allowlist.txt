@@ -83,6 +83,12 @@ results/deepseek-v4-pro/README.md
 results/deepseek-v4-pro/records.jsonl
 results/deepseek-v4-pro/summary.json
 results/deepseek-v4-pro/summary.svg
+results/deepseek/README.md
+results/deepseek/metrics.json
+results/deepseek/pairs.jsonl
+results/deepseek/replay.py
+results/deepseek/sources.json
+results/deepseek/summary.csv
 results/examples_numeric.json
 results/gpt-5.4-mini/README.md
 results/gpt-5.4-mini/records.jsonl
@@ -186,5 +192,6 @@ mederr525/en.json
 mederr525/manifest.json
 mederr525/MEDERR_LICENSE.txt
 mederr525/qwen_summary.csv
+mederr525/deepseek_summary.csv
 adapters/gpt_responses.py
 tests/test_gpt_responses.py

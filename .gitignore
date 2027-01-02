@@ -150,6 +150,13 @@
 !/results/deepseek-v4-pro/summary.json
 !/results/deepseek-v4-pro/summary.svg
 !/results/deepseek-comparison.md
+!/results/deepseek/README.md
+!/results/deepseek/metrics.json
+!/results/deepseek/pairs.jsonl
+!/results/deepseek/replay.py
+!/results/deepseek/sources.json
+!/results/deepseek/summary.csv
+!/mederr525/deepseek_summary.csv
 # Private execution/output areas stay excluded even if added later.
 /local/
 /.venv/
